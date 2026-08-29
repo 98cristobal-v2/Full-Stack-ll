@@ -1,0 +1,21 @@
+/* Hoja de estilos inicial */
+
+:root {
+  --color-principal: #2b7a78;
+  --color-fondo: #ffffff;
+}
+
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--color-fondo);
+  color: #222;
+}
+
+header, footer { padding: 1rem; background: var(--color-principal); color: white; }
+main { padding: 1rem; }
+
+form { display: grid; gap: 0.5rem; max-width: 420px; }
+input, textarea, button { padding: 0.5rem; }
