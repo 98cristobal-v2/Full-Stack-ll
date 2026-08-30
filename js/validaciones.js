@@ -95,3 +95,107 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 });
+
+
+
+
+// AGREGAR PRODUCTOS AL CARRITO
+function agregarAlCarrito(nombre, precio) {
+
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    let producto = {
+        nombre: nombre,
+        precio: precio
+    };
+
+    carrito.push(producto);
+
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+
+    alert(nombre + " fue agregado al carrito.");
+}
+
+
+// MOSTRAR PRODUCTOS EN EL CARRITO
+function mostrarCarrito() {
+
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    let lista = document.getElementById("lista-carrito");
+    let totalTexto = document.getElementById("total");
+
+    if (!lista) {
+        return;
+    }
+
+    lista.innerHTML = "";
+
+    let total = 0;
+
+    if (carrito.length === 0) {
+
+        lista.innerHTML = "<p>El carrito está vacío.</p>";
+
+        totalTexto.innerHTML = "Total: $0";
+
+        return;
+    }
+
+
+    carrito.forEach(function(producto, indice) {
+
+        let articulo = document.createElement("article");
+
+        articulo.innerHTML = `
+            <h3>${producto.nombre}</h3>
+
+            <p>
+                Precio:
+                $${producto.precio.toLocaleString("es-CL")}
+            </p>
+
+            <button onclick="eliminarProducto(${indice})">
+                Eliminar
+            </button>
+        `;
+
+        lista.appendChild(articulo);
+
+        total = total + producto.precio;
+    });
+
+
+    totalTexto.innerHTML =
+        "Total: $" + total.toLocaleString("es-CL");
+}
+
+
+// ELIMINAR UN PRODUCTO
+function eliminarProducto(indice) {
+
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    carrito.splice(indice, 1);
+
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+
+    mostrarCarrito();
+}
+
+
+// VACIAR TODO EL CARRITO
+function vaciarCarrito() {
+
+    localStorage.removeItem("carrito");
+
+    mostrarCarrito();
+}
+
+
+// CARGAR EL CARRITO CUANDO ABRA LA PAGINA
+document.addEventListener("DOMContentLoaded", function() {
+
+    mostrarCarrito();
+
+});

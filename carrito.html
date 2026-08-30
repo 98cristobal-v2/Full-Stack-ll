@@ -1,16 +1,107 @@
 <!doctype html>
 <html lang="es">
+
 <head>
+
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Carrito - Tienda Online</title>
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>Carrito - Factory.io</title>
+
   <link rel="stylesheet" href="css/estilos.css">
+
 </head>
+
+
 <body>
+
+
+  <header>
+
+    <h1>Factory.io</h1>
+
+    <nav>
+
+      <a href="index.html">Inicio</a> |
+
+      <a href="productos.html">Productos</a> |
+
+      <a href="carrito.html">Carrito</a> |
+
+      <a href="nosotros.html">Nosotros</a> |
+
+      <a href="contacto.html">Contacto</a> |
+
+      <a href="login.html">Iniciar sesión</a> |
+
+      <a href="registro.html">Registrarse</a>
+
+    </nav>
+
+  </header>
+
+
   <main>
-    <h1>Carrito</h1>
-    <p>Artículos en el carrito (vacío).</p>
+
+    <section>
+
+      <h2>Mi carrito</h2>
+
+      <p>
+        Aquí puedes revisar los productos que agregaste.
+      </p>
+
+
+      <!-- AQUÍ JAVASCRIPT MOSTRARÁ LOS PRODUCTOS -->
+
+      <div id="lista-carrito">
+
+      </div>
+
+
+      <!-- TOTAL -->
+
+      <h3 id="total">
+        Total: $0
+      </h3>
+
+
+      <!-- VACIAR CARRITO -->
+
+      <button onclick="vaciarCarrito()">
+        Vaciar carrito
+      </button>
+
+
+      <p>
+
+        <a href="productos.html">
+          Seguir comprando
+        </a>
+
+      </p>
+
+    </section>
+
   </main>
+
+
+  <footer>
+
+    <p>&copy; 2026 Factory.io</p>
+
+    <p>
+      Productos electrónicos y tecnología.
+    </p>
+
+  </footer>
+
+
   <script src="js/validaciones.js"></script>
+
+
 </body>
+
 </html>
