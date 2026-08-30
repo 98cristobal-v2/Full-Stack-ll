@@ -1,0 +1,28 @@
+# .gitignore
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Node (if used)
+node_modules/
+
+# Build / distribution
+dist/
+build/
+
+# Environment files (secrets)
+.env
+.env.local
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.swp
+
+# Keep img/.gitkeep in repo
