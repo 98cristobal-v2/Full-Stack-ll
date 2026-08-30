@@ -1,27 +1,525 @@
 <!doctype html>
+<!-- Define el estándar HTML5 -->
 <html lang="es">
+<!-- Idioma español -->
+
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Registro - Tienda Online</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro de Usuario - MainCraft</title>
+  <!-- Hojas de estilo CSS compartida -->
   <link rel="stylesheet" href="css/estilos.css">
 </head>
+
 <body>
+
+  <!-- ENCABEZADO PRINCIPAL (Misma estructura global) -->
+  <header>
+    <div class="logo">
+      <img src="img/logo.png" alt="Logo MainCraft" width="40">
+      <h1>MainCraft</h1>
+    </div>
+
+    <!-- Menú de navegación principal -->
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <!-- Carrito de compras -->
+    <div class="carrito-icono">
+      <a href="carrito.html">🛒 Cart (0)</a>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
   <main>
-    <h1>Registro</h1>
-    <form id="registro-form">
-      <label for="run">RUN:</label>
-      <input id="run" name="run" type="text" placeholder="12345678-9">
 
-      <label for="nombre">Nombre:</label>
-      <input id="nombre" name="nombre" type="text" required>
+    <!-- SECCIÓN CONTENEDORA DEL FORMULARIO DE REGISTRO -->
+    <section class="contenedor-formulario">
+      
+      <!-- Tarjeta del Formulario (Gris central como en el mockup) -->
+      <div class="tarjeta-form">
+        
+        <!-- Encabezado superior de la tarjeta -->
+        <div class="header-form">
+          <h2>Registro de usuario</h2>
+        </div>
 
-      <label for="email">Correo:</label>
-      <input id="email" name="email" type="email" required>
+        <!-- Formulario con sus campos -->
+        <form id="form-registro">
+          
+          <!-- Campo 1: Nombre Completo -->
+          <div class="grupo-campo">
+            <label for="nombre">NOMBRE COMPLETO</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: Cristóbal Oñate" required>
+          </div>
 
-      <button type="submit">Registrarse</button>
-    </form>
+          <!-- Campo 2: Correo -->
+          <div class="grupo-campo">
+            <label for="correo">CORREO</label>
+            <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.cl" required>
+          </div>
+
+          <!-- Campo 3: Confirmar Correo (Segundo input del mockup) -->
+          <div class="grupo-campo">
+            <label for="confirmar-correo">CONFIRMAR CORREO</label>
+            <input type="email" id="confirmar-correo" name="confirmar-correo" placeholder="Repite tu correo" required>
+          </div>
+
+          <!-- Campo 4: Contraseña -->
+          <div class="grupo-campo">
+            <label for="password">CONTRASEÑA</label>
+            <input type="password" id="password" name="password" placeholder="Mínimo 6 caracteres" required>
+          </div>
+
+          <!-- Campo 5: Confirmar Contraseña -->
+          <div class="grupo-campo">
+            <label for="confirmar-password">CONFIRMAR CONTRASEÑA</label>
+            <input type="password" id="confirmar-password" name="confirmar-password" placeholder="Repite tu contraseña" required>
+          </div>
+
+          <!-- Campo 6: Teléfono (Opcional) -->
+          <div class="grupo-campo">
+            <label for="telefono">TELÉFONO (opcional)</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="+56 9 1234 5678">
+          </div>
+
+          <!-- Campo 7 y 8: Regiones y Comunas (En la misma fila según el mockup) -->
+          <div class="grupo-doble-select">
+            
+            <!-- Desplegable Regiones -->
+            <div class="grupo-campo">
+              <label for="region">REGIÓN</label>
+              <select id="region" name="region" required>
+                <option value="">-- Seleccione la región --</option>
+                <option value="Arica">Región de Arica y Parinacota</option>
+                <option value="Tarapaca">Región de Tarapacá</option>
+                <option value="Antofagasta">Región de Antofagasta</option>
+                <option value="Atacama">Región de Atacama</option>
+                <option value="Coquimbo">Región de Coquimbo</option>
+                <option value="Valparaiso">Región de Valparaíso</option>
+                <option value="Metropolitana">Región Metropolitana de Santiago</option>
+                <option value="OHiggins">Región General Bernardo O'Higgins</option>
+                <option value="Maule">Región del Maule</option>
+                <option value="Nuble">Región de Ñuble</option>
+                <option value="Biobio">Región del Biobío</option>
+                <option value="Araucania">Región de La Araucanía</option>
+                <option value="LosRios">Región de Los Ríos</option>
+                <option value="LosLagos">Región de Los Lagos</option>
+                <option value="Aysen">Región de Aysén</option>
+                <option value="Magallanes">Región de Magallanes</option>
+              </select>
+            </div>
+
+              <!-- Input con Datalist de Comunas -->
+            <div class="grupo-campo">
+              <label for="comuna">COMUNA</label>
+              <input 
+                list="opciones-comunas" 
+                id="comuna" 
+                name="comuna" 
+                placeholder="Escribe o selecciona tu comuna..." 
+                required
+              >
+              
+              <datalist id="opciones-comunas">
+                <option value="Algarrobo"></option>
+                <option value="Alhué"></option>
+                <option value="Alto Biobío"></option>
+                <option value="Alto del Carmen"></option>
+                <option value="Alto Hospicio"></option>
+                <option value="Ancud"></option>
+                <option value="Andacollo"></option>
+                <option value="Angol"></option>
+                <option value="Antártica"></option>
+                <option value="Antofagasta"></option>
+                <option value="Antuco"></option>
+                <option value="Arauco"></option>
+                <option value="Arica"></option>
+                <option value="Aysén"></option>
+                <option value="Buin"></option>
+                <option value="Bulnes"></option>
+                <option value="Cabildo"></option>
+                <option value="Cabo de Hornos"></option>
+                <option value="Cabrero"></option>
+                <option value="Calama"></option>
+                <option value="Calera de Tango"></option>
+                <option value="Calle Larga"></option>
+                <option value="Camarones"></option>
+                <option value="Camiña"></option>
+                <option value="Canela"></option>
+                <option value="Cañete"></option>
+                <option value="Carahue"></option>
+                <option value="Cartagena"></option>
+                <option value="Casablanca"></option>
+                <option value="Castro"></option>
+                <option value="Catemu"></option>
+                <option value="Cauquenes"></option>
+                <option value="Cerrillos"></option>
+                <option value="Cerro Navia"></option>
+                <option value="Chaitén"></option>
+                <option value="Chañaral"></option>
+                <option value="Chanco"></option>
+                <option value="Chedingual"></option>
+                <option value="Chépica"></option>
+                <option value="Chiguayante"></option>
+                <option value="Chile Chico"></option>
+                <option value="Chillán"></option>
+                <option value="Chillán Viejo"></option>
+                <option value="Chimbarongo"></option>
+                <option value="Cholchol"></option>
+                <option value="Chonchi"></option>
+                <option value="Cisnes"></option>
+                <option value="Coble"></option>
+                <option value="Cochamó"></option>
+                <option value="Cochrane"></option>
+                <option value="Codegua"></option>
+                <option value="Coelemu"></option>
+                <option value="Coihueco"></option>
+                <option value="Coinco"></option>
+                <option value="Colbún"></option>
+                <option value="Colchane"></option>
+                <option value="Colina"></option>
+                <option value="Collipulli"></option>
+                <option value="Coltauco"></option>
+                <option value="Combarbalá"></option>
+                <option value="Concepción"></option>
+                <option value="Conchalí"></option>
+                <option value="Concón"></option>
+                <option value="Constitución"></option>
+                <option value="Contulmo"></option>
+                <option value="Copiapó"></option>
+                <option value="Coquimbo"></option>
+                <option value="Coronel"></option>
+                <option value="Corral"></option>
+                <option value="Coyhaique"></option>
+                <option value="Cunco"></option>
+                <option value="Curacautín"></option>
+                <option value="Curacaví"></option>
+                <option value="Curaco de Vélez"></option>
+                <option value="Curanilahia"></option>
+                <option value="Curanilahue"></option>
+                <option value="Curarrehue"></option>
+                <option value="Curepto"></option>
+                <option value="Curicó"></option>
+                <option value="Dalcahue"></option>
+                <option value="Diego de Almagro"></option>
+                <option value="Doñihue"></option>
+                <option value="El Bosque"></option>
+                <option value="El Carmen"></option>
+                <option value="El Monte"></option>
+                <option value="El Tabo"></option>
+                <option value="Empedrado"></option>
+                <option value="Ercilla"></option>
+                <option value="Estación Central"></option>
+                <option value="Florida"></option>
+                <option value="Freire"></option>
+                <option value="Freirina"></option>
+                <option value="Fresia"></option>
+                <option value="Frutillar"></option>
+                <option value="Futaleufú"></option>
+                <option value="Futrono"></option>
+                <option value="Galvarino"></option>
+                <option value="General Lagos"></option>
+                <option value="Gorbea"></option>
+                <option value="Graneros"></option>
+                <option value="Guaitecas"></option>
+                <option value="Hijuelas"></option>
+                <option value="Hualaihué"></option>
+                <option value="Hualañé"></option>
+                <option value="Hualpén"></option>
+                <option value="Hualqui"></option>
+                <option value="Huara"></option>
+                <option value="Huasco"></option>
+                <option value="Huechuraba"></option>
+                <option value="Illapel"></option>
+                <option value="Iquique"></option>
+                <option value="Isla de Maipo"></option>
+                <option value="Isla de Pascua"></option>
+                <option value="Juan Fernández"></option>
+                <option value="La Calera"></option>
+                <option value="La Cisterna"></option>
+                <option value="La Cruz"></option>
+                <option value="La Estrella"></option>
+                <option value="La Florida"></option>
+                <option value="La Granja"></option>
+                <option value="La Higuera"></option>
+                <option value="La Ligua"></option>
+                <option value="La Pintana"></option>
+                <option value="La Reina"></option>
+                <option value="La Serena"></option>
+                <option value="La Unión"></option>
+                <option value="Lago Ranco"></option>
+                <option value="Lago Verde"></option>
+                <option value="Laguna Blanca"></option>
+                <option value="Laja"></option>
+                <option value="Lampa"></option>
+                <option value="Lanco"></option>
+                <option value="Las Condes"></option>
+                <option value="Lautaro"></option>
+                <option value="Lebu"></option>
+                <option value="Licantén"></option>
+                <option value="Limache"></option>
+                <option value="Linares"></option>
+                <option value="Litueche"></option>
+                <option value="Llanquihue"></option>
+                <option value="Llay-Llay"></option>
+                <option value="Lo Barnechea"></option>
+                <option value="Lo Espejo"></option>
+                <option value="Lo Prado"></option>
+                <option value="Lolol"></option>
+                <option value="Loncoche"></option>
+                <option value="Longaví"></option>
+                <option value="Lonquimay"></option>
+                <option value="Los Álamos"></option>
+                <option value="Los Andes"></option>
+                <option value="Los Ángeles"></option>
+                <option value="Los Lagos"></option>
+                <option value="Los Muermos"></option>
+                <option value="Los Vilos"></option>
+                <option value="Lota"></option>
+                <option value="Lumaco"></option>
+                <option value="Machalí"></option>
+                <option value="Macul"></option>
+                <option value="Máfil"></option>
+                <option value="Maipú"></option>
+                <option value="Malloa"></option>
+                <option value="Marchigüe"></option>
+                <option value="María Pinto"></option>
+                <option value="María Elena"></option>
+                <option value="Maule"></option>
+                <option value="Maullín"></option>
+                <option value="Mejillones"></option>
+                <option value="Melipeuco"></option>
+                <option value="Melipilla"></option>
+                <option value="Molina"></option>
+                <option value="Monte Patria"></option>
+                <option value="Mostazal"></option>
+                <option value="Mulchén"></option>
+                <option value="Nacimiento"></option>
+                <option value="Nancagua"></option>
+                <option value="Natales"></option>
+                <option value="Navidad"></option>
+                <option value="Negrete"></option>
+                <option value="Ninhue"></option>
+                <option value="Nogales"></option>
+                <option value="Nueva Imperial"></option>
+                <option value="Ñiquén"></option>
+                <option value="Ñuñoa"></option>
+                <option value="O'Higgins"></option>
+                <option value="Olivar"></option>
+                <option value="Ollagüe"></option>
+                <option value="Olmué"></option>
+                <option value="Osorno"></option>
+                <option value="Ovalle"></option>
+                <option value="Padre Hurtado"></option>
+                <option value="Padre Las Casas"></option>
+                <option value="Paihuano"></option>
+                <option value="Paillaco"></option>
+                <option value="Paine"></option>
+                <option value="Palena"></option>
+                <option value="Palmilla"></option>
+                <option value="Panguipulli"></option>
+                <option value="Panquehue"></option>
+                <option value="Papudo"></option>
+                <option value="Paredones"></option>
+                <option value="Parral"></option>
+                <option value="Pedro Aguirre Cerda"></option>
+                <option value="Pelarco"></option>
+                <option value="Pelluhue"></option>
+                <option value="Pemuco"></option>
+                <option value="Peñaflor"></option>
+                <option value="Peñalolén"></option>
+                <option value="Pencahue"></option>
+                <option value="Penco"></option>
+                <option value="Peralillo"></option>
+                <option value="Perquenco"></option>
+                <option value="Petorca"></option>
+                <option value="Peumo"></option>
+                <option value="Pica"></option>
+                <option value="Pichidegua"></option>
+                <option value="Pichilemu"></option>
+                <option value="Pinto"></option>
+                <option value="Pirque"></option>
+                <option value="Pitrufquén"></option>
+                <option value="Placilla"></option>
+                <option value="Portezuelo"></option>
+                <option value="Porvenir"></option>
+                <option value="Pozo Almonte"></option>
+                <option value="Primavera"></option>
+                <option value="Providencia"></option>
+                <option value="Puchuncaví"></option>
+                <option value="Pucón"></option>
+                <option value="Pudahuel"></option>
+                <option value="Puente Alto"></option>
+                <option value="Puerto Octay"></option>
+                <option value="Puerto Montt"></option>
+                <option value="Puerto Varas"></option>
+                <option value="Pumanque"></option>
+                <option value="Punitaqui"></option>
+                <option value="Punta Arenas"></option>
+                <option value="Puqueldón"></option>
+                <option value="Purén"></option>
+                <option value="Purranque"></option>
+                <option value="Putaendo"></option>
+                <option value="Putre"></option>
+                <option value="Puyehue"></option>
+                <option value="Queilén"></option>
+                <option value="Quellón"></option>
+                <option value="Quemchi"></option>
+                <option value="Quilicura"></option>
+                <option value="Quilleco"></option>
+                <option value="Quillón"></option>
+                <option value="Quillota"></option>
+                <option value="Quilpué"></option>
+                <option value="Quinchao"></option>
+                <option value="Quinta de Tilcoco"></option>
+                <option value="Quinta Normal"></option>
+                <option value="Quintero"></option>
+                <option value="Quirihue"></option>
+                <option value="Rancagua"></option>
+                <option value="Ránguil"></option>
+                <option value="Rauco"></option>
+                <option value="Recoleta"></option>
+                <option value="Renaico"></option>
+                <option value="Renca"></option>
+                <option value="Rengo"></option>
+                <option value="Requínoa"></option>
+                <option value="Retiro"></option>
+                <option value="Rincón de Romeral"></option>
+                <option value="Rinconada"></option>
+                <option value="Río Bueno"></option>
+                <option value="Río Claro"></option>
+                <option value="Río Hurtado"></option>
+                <option value="Río Ibáñez"></option>
+                <option value="Río Negro"></option>
+                <option value="Río Verde"></option>
+                <option value="Romeral"></option>
+                <option value="Saavedra"></option>
+                <option value="Sagrada Familia"></option>
+                <option value="Salamanca"></option>
+                <option value="San Antonio"></option>
+                <option value="San Bernardo"></option>
+                <option value="San Carlos"></option>
+                <option value="San Clemente"></option>
+                <option value="San Esteban"></option>
+                <option value="San Fabián"></option>
+                <option value="San Felipe"></option>
+                <option value="San Fernando"></option>
+                <option value="San Gregorio"></option>
+                <option value="San Ignacio"></option>
+                <option value="San Javier"></option>
+                <option value="San Joaquín"></option>
+                <option value="San José de Maipo"></option>
+                <option value="San Juan de la Costa"></option>
+                <option value="San Miguel"></option>
+                <option value="San Nicolás"></option>
+                <option value="San Pablo"></option>
+                <option value="San Pedro"></option>
+                <option value="San Pedro de Atacama"></option>
+                <option value="San Pedro de la Paz"></option>
+                <option value="San Rafael"></option>
+                <option value="San Ramón"></option>
+                <option value="San Rosendo"></option>
+                <option value="San Vicente"></option>
+                <option value="Santa Bárbara"></option>
+                <option value="Santa Cruz"></option>
+                <option value="Santa Juana"></option>
+                <option value="Santa María"></option>
+                <option value="Santiago"></option>
+                <option value="Santo Domingo"></option>
+                <option value="Sierra Gorda"></option>
+                <option value="Talagante"></option>
+                <option value="Talca"></option>
+                <option value="Talcahuano"></option>
+                <option value="Taltal"></option>
+                <option value="Temuco"></option>
+                <option value="Teno"></option>
+                <option value="Teodoro Schmidt"></option>
+                <option value="Tierra Amarilla"></option>
+                <option value="Tiltil"></option>
+                <option value="Timaukel"></option>
+                <option value="Tirúa"></option>
+                <option value="Tocopilla"></option>
+                <option value="Toltén"></option>
+                <option value="Tomé"></option>
+                <option value="Torres del Paine"></option>
+                <option value="Tortel"></option>
+                <option value="Traiguén"></option>
+                <option value="Treacho"></option>
+                <option value="Tucapel"></option>
+                <option value="Valdivia"></option>
+                <option value="Vallenar"></option>
+                <option value="Valparaíso"></option>
+                <option value="Vichuquén"></option>
+                <option value="Victoria"></option>
+                <option value="Vicuña"></option>
+                <option value="Vilcún"></option>
+                <option value="Villa Alegre"></option>
+                <option value="Villa Alemana"></option>
+                <option value="Villarrica"></option>
+                <option value="Viña del Mar"></option>
+                <option value="Vitacura"></option>
+                <option value="Yerbas Buenas"></option>
+                <option value="Yumbel"></option>
+                <option value="Yungay"></option>
+                <option value="Zapallar"></option>
+              </datalist>
+            </div>
+
+          </div>
+
+          <!-- Mensaje de error/éxito para JavaScript -->
+          <div id="mensaje-error" class="mensaje-alerta"></div>
+
+          <!-- Botón de Envío / Registro -->
+          <div class="contenedor-boton">
+            <button type="submit" id="btn-registrar">REGISTRAR</button>
+          </div>
+
+        </form>
+
+      </div>
+
+    </section>
+
   </main>
+
+  <!-- PIE DE PÁGINA GLOBAL -->
+  <footer>
+    <div class="footer-contenido">
+      <div class="footer-col-izq">
+        <p class="footer-brand">MainCraft</p>
+        <div class="metodos-pago">
+          <span>💳 VISA</span>
+          <span>💳 Mastercard</span>
+          <span>💳 AMEX</span>
+        </div>
+      </div>
+      <div class="footer-col-centro">
+        <a href="productos.html">Microcontroladores</a> | 
+        <a href="productos.html">Sensores</a> | 
+        <a href="productos.html">Iluminación LED</a>
+      </div>
+      <div class="footer-col-der">
+        <p>Stay In Touch! Join our Newsletter.</p>
+        <form action="#" method="post" class="form-newsletter">
+          <input type="email" placeholder="Enter Email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Archivo JavaScript para validaciones y localStorage -->
   <script src="js/validaciones.js"></script>
+
 </body>
+
 </html>

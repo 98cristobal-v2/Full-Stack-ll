@@ -1,30 +1,203 @@
 <!doctype html>
+<!-- Define que el documento usa el estándar HTML5 -->
 <html lang="es">
+<!-- Inicio del documento HTML en español -->
+
 <head>
+  <!-- Información de configuración del sitio -->
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Inicio - Tienda Online</title>
+  <!-- Soporte para caracteres en español (tildes, ñ) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Diseño adaptable a móviles y pantallas de escritorio -->
+  
+  <title>Inicio - MainCraft Electrónica & Robótica</title>
+  <!-- Título oficial de la pestaña -->
+  
   <link rel="stylesheet" href="css/estilos.css">
+  <!-- Archivo de hoja de estilos CSS -->
 </head>
+
 <body>
-  <!-- Página principal -->
+  <!-- Todo el contenido visible de la página web -->
+
+  <!-- 1. ENCABEZADO SUPERIOR (HEADER) -->
   <header>
-    <h1>Tienda Online</h1>
+    <!-- Área del Logo de la tienda -->
+    <div class="logo">
+      <img src="img/logo.png" alt="Logo MainCraft" width="40">
+      <h1>MainCraft</h1>
+    </div>
+
+    <!-- Menú de navegación principal -->
     <nav>
-      <a href="index.html">Inicio</a> |
-      <a href="productos.html">Productos</a> |
-      <a href="carrito.html">Carrito</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
     </nav>
+
+    <!-- Icono de Carrito a la derecha -->
+    <div class="carrito-icono">
+      <a href="carrito.html">🛒 Cart (0)</a>
+    </div>
   </header>
 
+  <!-- CONTENIDO PRINCIPAL -->
   <main>
-    <p>Bienvenido al prototipo de la tienda online.</p>
+
+    <!-- 2. ENLACES DE ACCESO / AUTENTICACIÓN (Arriba a la derecha según mockup) -->
+    <div class="bar-login">
+      <a href="login.html">Iniciar sesión</a> | 
+      <a href="registro.html">Registrar usuario</a>
+    </div>
+
+    <!-- 3. BANNER PRINCIPAL (HERO SECTION) -->
+    <section class="banner-principal">
+      <!-- Contenedor de texto (Izquierda) -->
+      <div class="banner-texto">
+        <h2>MAIN CRAFT</h2>
+        <p>Tu tienda especializada en microcontroladores ESP32, robótica, sensores y proyectos de electrónica embebida en Chile.</p>
+        <!-- Botón de llamado a la acción -->
+        <a href="productos.html" class="btn-ver-productos">⬇ ver productos</a>
+      </div>
+      
+      <!-- Contenedor de imagen (Derecha) -->
+      <div class="banner-imagen">
+        <img src="img/banner-tienda.jpg" alt="Imagen informativa de la tienda" width="450">
+      </div>
+    </section>
+
+    <!-- 4. GRILLA DE PRODUCTOS (8 PRODUCTOS - 4 COLUMNAS X 2 FILAS) -->
+    <section class="productos-destacados">
+      <div class="contenedor-productos-grid">
+
+        <!-- Fila 1 - Producto 1 -->
+        <article class="tarjeta-producto">
+          <img src="img/esp32.jpg" alt="ESP32" width="180">
+          <h3>Módulo ESP32 Wi-Fi</h3>
+          <div class="info-producto">
+            <span class="attributes">30 Pines / CP2102</span>
+            <span class="precio">$6.990</span>
+          </div>
+        </article>
+
+        <!-- Fila 1 - Producto 2 -->
+        <article class="tarjeta-producto">
+          <img src="img/tira-led.jpg" alt="Tira LED" width="180">
+          <h3>Tira LED RGB WS2812B</h3>
+          <div class="info-producto">
+            <span class="attributes">5 Metros / 5V</span>
+            <span class="precio">$14.990</span>
+          </div>
+        </article>
+
+        <!-- Fila 1 - Producto 3 -->
+        <article class="tarjeta-producto">
+          <img src="img/sensor-ultrasonico.jpg" alt="Sensor" width="180">
+          <h3>Sensor HC-SR04</h3>
+          <div class="info-producto">
+            <span class="attributes">Ultrasonido / 5V</span>
+            <span class="precio">$2.490</span>
+          </div>
+        </article>
+
+        <!-- Fila 1 - Producto 4 -->
+        <article class="tarjeta-producto">
+          <img src="img/jumpers.jpg" alt="Jumpers" width="180">
+          <h3>Kit Cables Jumper</h3>
+          <div class="info-producto">
+            <span class="attributes">120 piezas M/H</span>
+            <span class="precio">$4.990</span>
+          </div>
+        </article>
+
+        <!-- Fila 2 - Producto 5 -->
+        <article class="tarjeta-producto">
+          <img src="img/fuente-5v.jpg" alt="Fuente" width="180">
+          <h3>Fuente de Poder 5V</h3>
+          <div class="info-producto">
+            <span class="attributes">10 Amperios / 50W</span>
+            <span class="precio">$12.990</span>
+          </div>
+        </article>
+
+        <!-- Fila 2 - Producto 6 -->
+        <article class="tarjeta-producto">
+          <img src="img/protoboard.jpg" alt="Protoboard" width="180">
+          <h3>Protoboard 830 Puntos</h3>
+          <div class="info-producto">
+            <span class="attributes">Sin soldadura</span>
+            <span class="precio">$3.500</span>
+          </div>
+        </article>
+
+        <!-- Fila 2 - Producto 7 -->
+        <article class="tarjeta-producto">
+          <img src="img/arduino.jpg" alt="Arduino Mega" width="180">
+          <h3>Arduino Mega 2560</h3>
+          <div class="info-producto">
+            <span class="attributes">ATmega2560 / USB</span>
+            <span class="precio">$11.990</span>
+          </div>
+        </article>
+
+        <!-- Fila 2 - Producto 8 -->
+        <article class="tarjeta-producto">
+          <img src="img/pir-sensor.jpg" alt="Sensor PIR" width="180">
+          <h3>Sensor Movimiento PIR</h3>
+          <div class="info-producto">
+            <span class="attributes">HC-SR501 / Infrarrojo</span>
+            <span class="precio">$2.990</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
   </main>
 
+  <!-- 5. PIE DE PÁGINA COMPLETO (FOOTER) -->
   <footer>
-    <p>&copy; 2026 Tienda Online</p>
+    <div class="footer-contenido">
+      
+      <!-- Columna Izquierda: Marca y Métodos de Pago -->
+      <div class="footer-col-izq">
+        <p class="footer-brand">MainCraft</p>
+        <div class="metodos-pago">
+          <!-- Iconos / imágenes de los medios de pago del mockup -->
+          <span>💳 VISA</span>
+          <span>💳 Mastercard</span>
+          <span>💳 AMEX</span>
+        </div>
+      </div>
+
+      <!-- Columna Centro: Enlaces de Categorías -->
+      <div class="footer-col-centro">
+        <a href="productos.html">Microcontroladores</a> | 
+        <a href="productos.html">Sensores</a> | 
+        <a href="productos.html">Iluminación LED</a>
+      </div>
+
+      <!-- Columna Derecha: Formulario Newsletter -->
+      <div class="footer-col-der">
+        <p>Stay In Touch! Join our Newsletter.</p>
+        <!-- Formulario básico de suscripción -->
+        <form action="#" method="post" class="form-newsletter">
+          <!-- Campo de entrada para el Email del usuario -->
+          <input type="email" placeholder="Enter Email" required>
+          <!-- Botón para enviar la suscripción -->
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+
+    </div>
   </footer>
 
+  <!-- Script de validaciones en JS -->
   <script src="js/validaciones.js"></script>
 </body>
+
 </html>
