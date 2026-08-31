@@ -1,79 +1,23 @@
-// validaciones.js - Factory.io
-// Código básico para validaciones, productos y carrito.
+// ==========================================
+// FACTORY.IO - VALIDACIONES BÁSICAS
+// ==========================================
 
 
 // ==========================================
-// VALIDAR CORREO
+// CORREO
 // ==========================================
 
-function emailValido(email) {
+function correoValido(correo) {
 
-    const re =
-        /^[^@\s]+@(?:duoc\.cl|profesor\.duoc\.cl|gmail\.com)$/i;
-
-    return re.test(email);
-}
-
-
-// ==========================================
-// VALIDAR RUN
-// ==========================================
-
-function runValido(run) {
-
-    run = run.toUpperCase().trim();
-
-    // RUN sin puntos ni guion.
-    // Entre 7 y 9 caracteres incluyendo dígito verificador.
-
-    if (!/^\d{6,8}[0-9K]$/.test(run)) {
-        return false;
+    if (
+        correo.endsWith("@duoc.cl") ||
+        correo.endsWith("@profesor.duoc.cl") ||
+        correo.endsWith("@gmail.com")
+    ) {
+        return true;
     }
 
-
-    const cuerpo = run.slice(0, -1);
-    const dvIngresado = run.slice(-1);
-
-    let suma = 0;
-    let multiplicador = 2;
-
-
-    for (let i = cuerpo.length - 1; i >= 0; i--) {
-
-        suma += Number(cuerpo[i]) * multiplicador;
-
-        multiplicador++;
-
-
-        if (multiplicador > 7) {
-
-            multiplicador = 2;
-        }
-
-    }
-
-
-    const resto = 11 - (suma % 11);
-
-    let dvCalculado;
-
-
-    if (resto === 11) {
-
-        dvCalculado = "0";
-
-    } else if (resto === 10) {
-
-        dvCalculado = "K";
-
-    } else {
-
-        dvCalculado = String(resto);
-
-    }
-
-
-    return dvIngresado === dvCalculado;
+    return false;
 }
 
 
@@ -85,127 +29,76 @@ const productos = [
 
     {
         nombre: "Audífonos Bluetooth",
-
         precio: 19990,
-
-        descripcion:
-            "Audífonos inalámbricos ideales para escuchar música y realizar llamadas.",
-
-        imagen:
-            "https://placehold.co/200x150?text=Audifonos",
-
-        detalle:
-            "detalle-producto.html#audifonos"
+        imagen: "https://placehold.co/200x150?text=Audifonos",
+        detalle: "detalle-producto.html#audifonos"
     },
-
 
     {
         nombre: "Teclado Gamer",
-
         precio: 24990,
-
-        descripcion:
-            "Teclado cómodo con iluminación para trabajar y jugar.",
-
-        imagen:
-            "https://placehold.co/200x150?text=Teclado",
-
-        detalle:
-            "detalle-producto.html#teclado"
+        imagen: "https://placehold.co/200x150?text=Teclado",
+        detalle: "detalle-producto.html#teclado"
     },
-
 
     {
         nombre: "Mouse Inalámbrico",
-
         precio: 12990,
-
-        descripcion:
-            "Mouse inalámbrico práctico para computadores y notebooks.",
-
-        imagen:
-            "https://placehold.co/200x150?text=Mouse",
-
-        detalle:
-            "detalle-producto.html#mouse"
+        imagen: "https://placehold.co/200x150?text=Mouse",
+        detalle: "detalle-producto.html#mouse"
     },
-
 
     {
         nombre: "Parlante Bluetooth",
-
         precio: 29990,
-
-        descripcion:
-            "Parlante portátil con conexión Bluetooth y batería recargable.",
-
-        imagen:
-            "https://placehold.co/200x150?text=Parlante",
-
-        detalle:
-            "detalle-producto.html#parlante"
+        imagen: "https://placehold.co/200x150?text=Parlante",
+        detalle: "detalle-producto.html#parlante"
     }
 
 ];
 
 
-// MOSTRAR PRODUCTOS DESDE JAVASCRIPT
+// MOSTRAR PRODUCTOS
 
 function mostrarProductos() {
 
-    const contenedor =
-        document.getElementById("lista-productos");
+    let lista = document.getElementById("lista-productos");
 
-
-    if (!contenedor) {
-
+    if (lista == null) {
         return;
     }
 
-
-    contenedor.innerHTML = "";
-
+    lista.innerHTML = "";
 
     productos.forEach(function(producto) {
 
-        const articulo =
-            document.createElement("article");
+        lista.innerHTML += `
 
+            <article>
 
-        articulo.innerHTML = `
+                <h3>${producto.nombre}</h3>
 
-            <h3>${producto.nombre}</h3>
+                <img
+                    src="${producto.imagen}"
+                    alt="${producto.nombre}"
+                    width="200">
 
-            <img
-                src="${producto.imagen}"
-                alt="${producto.nombre}"
-                width="200">
+                <p>
+                    Precio:
+                    $${producto.precio.toLocaleString("es-CL")}
+                </p>
 
-            <p>
-                ${producto.descripcion}
-            </p>
+                <a href="${producto.detalle}">
+                    Ver detalle
+                </a>
 
-            <p>
-                <strong>Precio:</strong>
-                $${producto.precio.toLocaleString("es-CL")}
-            </p>
+                <button onclick="agregarAlCarrito('${producto.nombre}', ${producto.precio})">
+                    Agregar al carrito
+                </button>
 
-            <a href="${producto.detalle}">
-                Ver detalle
-            </a>
-
-            <button
-                type="button"
-                onclick="agregarAlCarrito('${producto.nombre}', ${producto.precio})">
-
-                Agregar al carrito
-
-            </button>
+            </article>
 
         `;
-
-
-        contenedor.appendChild(articulo);
 
     });
 
@@ -218,29 +111,24 @@ function mostrarProductos() {
 
 function agregarAlCarrito(nombre, precio) {
 
-    const carrito =
+    let carrito =
         JSON.parse(localStorage.getItem("carrito")) || [];
 
-
-    carrito.push({
+    let producto = {
 
         nombre: nombre,
-
         precio: precio
 
-    });
+    };
 
+    carrito.push(producto);
 
     localStorage.setItem(
         "carrito",
         JSON.stringify(carrito)
     );
 
-
-    alert(
-        nombre + " fue agregado al carrito."
-    );
-
+    alert(nombre + " agregado al carrito");
 }
 
 
@@ -248,104 +136,74 @@ function agregarAlCarrito(nombre, precio) {
 
 function mostrarCarrito() {
 
-    const lista =
+    let lista =
         document.getElementById("lista-carrito");
 
-    const totalTexto =
+    let totalTexto =
         document.getElementById("total");
 
 
-    if (!lista || !totalTexto) {
-
+    if (lista == null) {
         return;
     }
 
 
-    const carrito =
+    let carrito =
         JSON.parse(localStorage.getItem("carrito")) || [];
 
 
     lista.innerHTML = "";
 
-
     let total = 0;
 
 
-    if (carrito.length === 0) {
+    carrito.forEach(function(producto, posicion) {
 
-        lista.innerHTML =
-            "<p>El carrito está vacío.</p>";
+        lista.innerHTML += `
 
-        totalTexto.textContent =
-            "Total: $0";
+            <article>
 
-        return;
-    }
+                <h3>${producto.nombre}</h3>
 
+                <p>
+                    Precio:
+                    $${producto.precio.toLocaleString("es-CL")}
+                </p>
 
-    carrito.forEach(function(producto, indice) {
+                <button onclick="eliminarProducto(${posicion})">
+                    Eliminar
+                </button>
 
-        const articulo =
-            document.createElement("article");
-
-
-        articulo.innerHTML = `
-
-            <h3>
-                ${producto.nombre}
-            </h3>
-
-            <p>
-                Precio:
-                $${producto.precio.toLocaleString("es-CL")}
-            </p>
-
-            <button
-                type="button"
-                onclick="eliminarProducto(${indice})">
-
-                Eliminar
-
-            </button>
+            </article>
 
         `;
 
-
-        lista.appendChild(articulo);
-
-
-        total =
-            total + producto.precio;
+        total = total + producto.precio;
 
     });
 
 
-    totalTexto.textContent =
-        "Total: $" +
-        total.toLocaleString("es-CL");
+    totalTexto.innerHTML =
+        "Total: $" + total.toLocaleString("es-CL");
 
 }
 
 
 // ELIMINAR PRODUCTO
 
-function eliminarProducto(indice) {
+function eliminarProducto(posicion) {
 
-    const carrito =
+    let carrito =
         JSON.parse(localStorage.getItem("carrito")) || [];
 
-
-    carrito.splice(indice, 1);
-
+    carrito.splice(posicion, 1);
 
     localStorage.setItem(
         "carrito",
         JSON.stringify(carrito)
     );
 
-
     mostrarCarrito();
-
 }
 
 
@@ -356,6 +214,111 @@ function vaciarCarrito() {
     localStorage.removeItem("carrito");
 
     mostrarCarrito();
+}
+
+
+// ==========================================
+// LOGIN
+// ==========================================
+
+let formularioLogin =
+    document.getElementById("form-login");
+
+
+if (formularioLogin != null) {
+
+    formularioLogin.addEventListener(
+        "submit",
+        function(evento) {
+
+            evento.preventDefault();
+
+
+            let correo =
+                document
+                .getElementById("correo-login")
+                .value;
+
+
+            let password =
+                document
+                .getElementById("password-login")
+                .value;
+
+
+            let errorCorreo =
+                document
+                .getElementById("error-correo-login");
+
+
+            let errorPassword =
+                document
+                .getElementById("error-password-login");
+
+
+            errorCorreo.innerHTML = "";
+
+            errorPassword.innerHTML = "";
+
+
+            let correcto = true;
+
+
+            // CORREO
+
+            if (correo == "") {
+
+                errorCorreo.innerHTML =
+                    "El correo es obligatorio.";
+
+                correcto = false;
+
+            }
+
+            else if (!correoValido(correo)) {
+
+                errorCorreo.innerHTML =
+                    "Correo no permitido.";
+
+                correcto = false;
+
+            }
+
+
+            // CONTRASEÑA
+
+            if (password == "") {
+
+                errorPassword.innerHTML =
+                    "La contraseña es obligatoria.";
+
+                correcto = false;
+
+            }
+
+            else if (
+                password.length < 4 ||
+                password.length > 10
+            ) {
+
+                errorPassword.innerHTML =
+                    "Debe tener entre 4 y 10 caracteres.";
+
+                correcto = false;
+
+            }
+
+
+            if (correcto == true) {
+
+                alert("Inicio de sesión correcto.");
+
+                formularioLogin.reset();
+
+            }
+
+        }
+    );
 
 }
 
@@ -367,234 +330,74 @@ function vaciarCarrito() {
 const regiones = {
 
     "Metropolitana": [
-
         "Santiago",
-
         "La Florida",
-
         "Puente Alto",
-
         "Maipú"
-
     ],
-
 
     "Valparaíso": [
-
         "Valparaíso",
-
-        "Viña del Mar",
-
-        "Quilpué"
-
+        "Viña del Mar"
     ],
 
-
     "Biobío": [
-
         "Concepción",
-
-        "Talcahuano",
-
-        "Los Ángeles"
-
+        "Talcahuano"
     ]
 
 };
 
 
-function cargarRegiones() {
+let region =
+    document.getElementById("region");
 
-    const regionSelect =
-        document.getElementById("region");
-
-    const comunaSelect =
-        document.getElementById("comuna");
+let comuna =
+    document.getElementById("comuna");
 
 
-    if (!regionSelect || !comunaSelect) {
+if (region != null && comuna != null) {
 
-        return;
-    }
+    for (let nombreRegion in regiones) {
 
+        region.innerHTML += `
 
-    if (regionSelect.options.length <= 1) {
+            <option value="${nombreRegion}">
+                ${nombreRegion}
+            </option>
 
-        Object.keys(regiones).forEach(
-            function(region) {
-
-                const opcion =
-                    document.createElement("option");
-
-
-                opcion.value =
-                    region;
-
-
-                opcion.textContent =
-                    region;
-
-
-                regionSelect.appendChild(opcion);
-
-            }
-        );
+        `;
 
     }
 
 
-    regionSelect.addEventListener(
+    region.addEventListener(
         "change",
         function() {
 
-            comunaSelect.innerHTML =
-
+            comuna.innerHTML =
                 '<option value="">Seleccione una comuna</option>';
 
 
-            const regionElegida =
-                regionSelect.value;
+            let regionElegida =
+                region.value;
 
 
-            if (!regionElegida) {
+            if (regionElegida != "") {
 
-                return;
-            }
+                regiones[regionElegida].forEach(
+                    function(nombreComuna) {
 
+                        comuna.innerHTML += `
 
-            regiones[regionElegida].forEach(
-                function(comuna) {
+                            <option value="${nombreComuna}">
+                                ${nombreComuna}
+                            </option>
 
-                    const opcion =
-                        document.createElement("option");
+                        `;
 
-
-                    opcion.value =
-                        comuna;
-
-
-                    opcion.textContent =
-                        comuna;
-
-
-                    comunaSelect.appendChild(opcion);
-
-                }
-            );
-
-        }
-    );
-
-}
-
-
-// ==========================================
-// LOGIN
-// ==========================================
-
-function prepararLogin() {
-
-    const formulario =
-        document.getElementById("form-login");
-
-
-    if (!formulario) {
-
-        return;
-    }
-
-
-    formulario.addEventListener(
-        "submit",
-        function(event) {
-
-            event.preventDefault();
-
-
-            const correo =
-                document
-                    .getElementById("correo-login")
-                    .value
-                    .trim();
-
-
-            const password =
-                document
-                    .getElementById("password-login")
-                    .value
-                    .trim();
-
-
-            const errorCorreo =
-                document
-                    .getElementById("error-correo-login");
-
-
-            const errorPassword =
-                document
-                    .getElementById("error-password-login");
-
-
-            errorCorreo.textContent = "";
-
-            errorPassword.textContent = "";
-
-
-            let valido = true;
-
-
-            if (correo === "") {
-
-                errorCorreo.textContent =
-                    "El correo es obligatorio.";
-
-                valido = false;
-
-            } else if (correo.length > 100) {
-
-                errorCorreo.textContent =
-                    "El correo no puede superar los 100 caracteres.";
-
-                valido = false;
-
-            } else if (!emailValido(correo)) {
-
-                errorCorreo.textContent =
-                    "Solo se permiten correos @duoc.cl, @profesor.duoc.cl o @gmail.com.";
-
-                valido = false;
-
-            }
-
-
-            if (password === "") {
-
-                errorPassword.textContent =
-                    "La contraseña es obligatoria.";
-
-                valido = false;
-
-            } else if (
-                password.length < 4 ||
-                password.length > 10
-            ) {
-
-                errorPassword.textContent =
-                    "La contraseña debe tener entre 4 y 10 caracteres.";
-
-                valido = false;
-
-            }
-
-
-            if (valido) {
-
-                alert(
-                    "Inicio de sesión correcto."
+                    }
                 );
-
-
-                formulario.reset();
 
             }
 
@@ -605,379 +408,279 @@ function prepararLogin() {
 
 
 // ==========================================
-// REGISTRO Y NUEVO USUARIO
+// REGISTRO
 // ==========================================
 
-function prepararRegistro() {
-
-    const formulario =
-        document.getElementById("form-registro");
+let formularioRegistro =
+    document.getElementById("form-registro");
 
 
-    if (!formulario) {
+if (formularioRegistro != null) {
 
-        return;
-    }
-
-
-    formulario.addEventListener(
+    formularioRegistro.addEventListener(
         "submit",
-        function(event) {
+        function(evento) {
 
-            event.preventDefault();
-
-
-            const run =
-                document
-                    .getElementById("run")
-                    .value
-                    .trim();
+            evento.preventDefault();
 
 
-            const nombre =
-                document
-                    .getElementById("nombre-registro")
-                    .value
-                    .trim();
+            let run =
+                document.getElementById("run").value;
+
+            let nombre =
+                document.getElementById("nombre-registro").value;
+
+            let apellidos =
+                document.getElementById("apellidos").value;
+
+            let correo =
+                document.getElementById("correo-registro").value;
+
+            let direccion =
+                document.getElementById("direccion").value;
 
 
-            const apellidos =
-                document
-                    .getElementById("apellidos")
-                    .value
-                    .trim();
+            let campoPassword =
+                document.getElementById("password-registro");
 
 
-            const correo =
-                document
-                    .getElementById("correo-registro")
-                    .value
-                    .trim();
-
-
-            const direccion =
-                document
-                    .getElementById("direccion")
-                    .value
-                    .trim();
-
-
-            const region =
-                document
-                    .getElementById("region")
-                    .value;
-
-
-            const comuna =
-                document
-                    .getElementById("comuna")
-                    .value;
-
-
-            // La página registro normal tiene contraseña.
-            // La página admin/nuevo-usuario no necesariamente.
-
-            const campoPassword =
-                document.getElementById(
-                    "password-registro"
-                );
-
-
-            const password =
-                campoPassword
-                    ? campoPassword.value.trim()
-                    : "";
-
-
-            const tipoUsuario =
-                document.getElementById(
-                    "tipo-usuario"
-                );
-
-
-            // MENSAJES DE ERROR
-
-            const errorRun =
-                document.getElementById(
-                    "error-run"
-                );
-
-
-            const errorNombre =
-                document.getElementById(
-                    "error-nombre-registro"
-                );
-
-
-            const errorApellidos =
-                document.getElementById(
-                    "error-apellidos"
-                );
-
-
-            const errorCorreo =
-                document.getElementById(
-                    "error-correo-registro"
-                );
-
-
-            const errorPassword =
-                document.getElementById(
-                    "error-password-registro"
-                );
-
-
-            const errorRegion =
-                document.getElementById(
-                    "error-region"
-                );
-
-
-            const errorComuna =
-                document.getElementById(
-                    "error-comuna"
-                );
-
-
-            const errorDireccion =
-                document.getElementById(
-                    "error-direccion"
-                );
-
-
-            // LIMPIAR ERRORES
-
-            errorRun.textContent = "";
-
-            errorNombre.textContent = "";
-
-            errorApellidos.textContent = "";
-
-            errorCorreo.textContent = "";
-
-            errorRegion.textContent = "";
-
-            errorComuna.textContent = "";
-
-            errorDireccion.textContent = "";
-
-
-            if (errorPassword) {
-
-                errorPassword.textContent = "";
-
-            }
-
-
-            let valido = true;
+            let correcto = true;
 
 
             // RUN
 
-            if (run === "") {
+            if (run == "") {
 
-                errorRun.textContent =
-                    "El RUN es obligatorio.";
+                document
+                .getElementById("error-run")
+                .innerHTML =
+                "El RUN es obligatorio.";
 
-                valido = false;
+                correcto = false;
 
-            } else if (
+            }
+
+            else if (
+                run.length < 7 ||
+                run.length > 9
+            ) {
+
+                document
+                .getElementById("error-run")
+                .innerHTML =
+                "El RUN debe tener entre 7 y 9 caracteres.";
+
+                correcto = false;
+
+            }
+
+            else if (
                 run.includes(".") ||
                 run.includes("-")
             ) {
 
-                errorRun.textContent =
-                    "El RUN debe ingresarse sin puntos ni guion.";
+                document
+                .getElementById("error-run")
+                .innerHTML =
+                "Ingresa el RUN sin puntos ni guion.";
 
-                valido = false;
+                correcto = false;
 
-            } else if (!runValido(run)) {
+            }
 
-                errorRun.textContent =
-                    "El RUN ingresado no es válido.";
+            else {
 
-                valido = false;
+                document
+                .getElementById("error-run")
+                .innerHTML = "";
 
             }
 
 
             // NOMBRE
 
-            if (nombre === "") {
+            if (nombre == "") {
 
-                errorNombre.textContent =
-                    "El nombre es obligatorio.";
+                document
+                .getElementById("error-nombre-registro")
+                .innerHTML =
+                "El nombre es obligatorio.";
 
-                valido = false;
+                correcto = false;
 
-            } else if (nombre.length > 50) {
+            }
 
-                errorNombre.textContent =
-                    "El nombre no puede superar 50 caracteres.";
+            else {
 
-                valido = false;
+                document
+                .getElementById("error-nombre-registro")
+                .innerHTML = "";
 
             }
 
 
             // APELLIDOS
 
-            if (apellidos === "") {
+            if (apellidos == "") {
 
-                errorApellidos.textContent =
-                    "Los apellidos son obligatorios.";
+                document
+                .getElementById("error-apellidos")
+                .innerHTML =
+                "Los apellidos son obligatorios.";
 
-                valido = false;
+                correcto = false;
 
-            } else if (apellidos.length > 100) {
+            }
 
-                errorApellidos.textContent =
-                    "Los apellidos no pueden superar 100 caracteres.";
+            else {
 
-                valido = false;
+                document
+                .getElementById("error-apellidos")
+                .innerHTML = "";
 
             }
 
 
             // CORREO
 
-            if (correo === "") {
+            if (correo == "") {
 
-                errorCorreo.textContent =
-                    "El correo es obligatorio.";
+                document
+                .getElementById("error-correo-registro")
+                .innerHTML =
+                "El correo es obligatorio.";
 
-                valido = false;
+                correcto = false;
 
-            } else if (correo.length > 100) {
+            }
 
-                errorCorreo.textContent =
-                    "El correo no puede superar 100 caracteres.";
+            else if (!correoValido(correo)) {
 
-                valido = false;
+                document
+                .getElementById("error-correo-registro")
+                .innerHTML =
+                "Correo no permitido.";
 
-            } else if (!emailValido(correo)) {
+                correcto = false;
 
-                errorCorreo.textContent =
-                    "Solo se permiten correos @duoc.cl, @profesor.duoc.cl o @gmail.com.";
+            }
 
-                valido = false;
+            else {
+
+                document
+                .getElementById("error-correo-registro")
+                .innerHTML = "";
 
             }
 
 
             // CONTRASEÑA
-            // Solo se valida si existe el campo.
+            // Solo si existe el campo
 
-            if (campoPassword) {
+            if (campoPassword != null) {
 
-                if (password === "") {
+                let password =
+                    campoPassword.value;
 
-                    errorPassword.textContent =
-                        "La contraseña es obligatoria.";
 
-                    valido = false;
-
-                } else if (
+                if (
                     password.length < 4 ||
                     password.length > 10
                 ) {
 
-                    errorPassword.textContent =
-                        "La contraseña debe tener entre 4 y 10 caracteres.";
+                    document
+                    .getElementById("error-password-registro")
+                    .innerHTML =
+                    "Debe tener entre 4 y 10 caracteres.";
 
-                    valido = false;
+                    correcto = false;
 
                 }
 
-            }
+                else {
 
+                    document
+                    .getElementById("error-password-registro")
+                    .innerHTML = "";
 
-            // TIPO DE USUARIO ADMIN
-
-            if (
-                tipoUsuario &&
-                tipoUsuario.value === ""
-            ) {
-
-                alert(
-                    "Debe seleccionar un tipo de usuario."
-                );
-
-                valido = false;
+                }
 
             }
 
 
             // REGIÓN
 
-            if (region === "") {
+            if (region.value == "") {
 
-                errorRegion.textContent =
-                    "Debe seleccionar una región.";
+                document
+                .getElementById("error-region")
+                .innerHTML =
+                "Selecciona una región.";
 
-                valido = false;
+                correcto = false;
+
+            }
+
+            else {
+
+                document
+                .getElementById("error-region")
+                .innerHTML = "";
 
             }
 
 
             // COMUNA
 
-            if (comuna === "") {
+            if (comuna.value == "") {
 
-                errorComuna.textContent =
-                    "Debe seleccionar una comuna.";
+                document
+                .getElementById("error-comuna")
+                .innerHTML =
+                "Selecciona una comuna.";
 
-                valido = false;
+                correcto = false;
+
+            }
+
+            else {
+
+                document
+                .getElementById("error-comuna")
+                .innerHTML = "";
 
             }
 
 
             // DIRECCIÓN
 
-            if (direccion === "") {
+            if (direccion == "") {
 
-                errorDireccion.textContent =
-                    "La dirección es obligatoria.";
+                document
+                .getElementById("error-direccion")
+                .innerHTML =
+                "La dirección es obligatoria.";
 
-                valido = false;
+                correcto = false;
 
-            } else if (
-                direccion.length > 300
-            ) {
+            }
 
-                errorDireccion.textContent =
-                    "La dirección no puede superar 300 caracteres.";
+            else {
 
-                valido = false;
+                document
+                .getElementById("error-direccion")
+                .innerHTML = "";
 
             }
 
 
-            // TODO CORRECTO
-
-            if (valido) {
+            if (correcto == true) {
 
                 alert(
                     "Usuario registrado correctamente."
                 );
 
-
-                formulario.reset();
-
-
-                const comunaSelect =
-                    document.getElementById(
-                        "comuna"
-                    );
-
-
-                if (comunaSelect) {
-
-                    comunaSelect.innerHTML =
-
-                        '<option value="">Seleccione una comuna</option>';
-
-                }
+                formularioRegistro.reset();
 
             }
 
@@ -991,148 +694,116 @@ function prepararRegistro() {
 // CONTACTO
 // ==========================================
 
-function prepararContacto() {
-
-    const formulario =
-        document.getElementById("form-contacto");
+let formularioContacto =
+    document.getElementById("form-contacto");
 
 
-    if (!formulario) {
+if (formularioContacto != null) {
 
-        return;
-    }
-
-
-    formulario.addEventListener(
+    formularioContacto.addEventListener(
         "submit",
-        function(event) {
+        function(evento) {
 
-            event.preventDefault();
+            evento.preventDefault();
 
 
-            const nombre =
+            let nombre =
                 document
-                    .getElementById("nombre-contacto")
-                    .value
-                    .trim();
+                .getElementById("nombre-contacto")
+                .value;
 
 
-            const correo =
+            let correo =
                 document
-                    .getElementById("correo-contacto")
-                    .value
-                    .trim();
+                .getElementById("correo-contacto")
+                .value;
 
 
-            const comentario =
+            let comentario =
                 document
-                    .getElementById("comentario-contacto")
-                    .value
-                    .trim();
+                .getElementById("comentario-contacto")
+                .value;
 
 
-            const errorNombre =
-                document.getElementById(
-                    "error-nombre-contacto"
-                );
-
-
-            const errorCorreo =
-                document.getElementById(
-                    "error-correo-contacto"
-                );
-
-
-            const errorComentario =
-                document.getElementById(
-                    "error-comentario-contacto"
-                );
-
-
-            errorNombre.textContent = "";
-
-            errorCorreo.textContent = "";
-
-            errorComentario.textContent = "";
-
-
-            let valido = true;
+            let correcto = true;
 
 
             // NOMBRE
 
-            if (nombre === "") {
+            if (nombre == "") {
 
-                errorNombre.textContent =
-                    "El nombre es obligatorio.";
+                document
+                .getElementById("error-nombre-contacto")
+                .innerHTML =
+                "El nombre es obligatorio.";
 
-                valido = false;
+                correcto = false;
 
-            } else if (nombre.length > 100) {
+            }
 
-                errorNombre.textContent =
-                    "El nombre no puede superar los 100 caracteres.";
+            else {
 
-                valido = false;
+                document
+                .getElementById("error-nombre-contacto")
+                .innerHTML = "";
 
             }
 
 
             // CORREO
-            // En contacto puede quedar vacío.
 
-            if (correo !== "") {
+            if (
+                correo != "" &&
+                !correoValido(correo)
+            ) {
 
-                if (correo.length > 100) {
+                document
+                .getElementById("error-correo-contacto")
+                .innerHTML =
+                "Correo no permitido.";
 
-                    errorCorreo.textContent =
-                        "El correo no puede superar los 100 caracteres.";
+                correcto = false;
 
-                    valido = false;
+            }
 
-                } else if (
-                    !emailValido(correo)
-                ) {
+            else {
 
-                    errorCorreo.textContent =
-                        "Solo se permiten correos @duoc.cl, @profesor.duoc.cl o @gmail.com.";
-
-                    valido = false;
-
-                }
+                document
+                .getElementById("error-correo-contacto")
+                .innerHTML = "";
 
             }
 
 
             // COMENTARIO
 
-            if (comentario === "") {
+            if (comentario == "") {
 
-                errorComentario.textContent =
-                    "El comentario es obligatorio.";
+                document
+                .getElementById("error-comentario-contacto")
+                .innerHTML =
+                "El comentario es obligatorio.";
 
-                valido = false;
+                correcto = false;
 
-            } else if (
-                comentario.length > 500
-            ) {
+            }
 
-                errorComentario.textContent =
-                    "El comentario no puede superar los 500 caracteres.";
+            else {
 
-                valido = false;
+                document
+                .getElementById("error-comentario-contacto")
+                .innerHTML = "";
 
             }
 
 
-            if (valido) {
+            if (correcto == true) {
 
                 alert(
                     "Mensaje enviado correctamente."
                 );
 
-
-                formulario.reset();
+                formularioContacto.reset();
 
             }
 
@@ -1146,271 +817,119 @@ function prepararContacto() {
 // NUEVO PRODUCTO ADMIN
 // ==========================================
 
-function prepararNuevoProducto() {
-
-    const formulario =
-        document.getElementById("form-producto");
+let formularioProducto =
+    document.getElementById("form-producto");
 
 
-    if (!formulario) {
+if (formularioProducto != null) {
 
-        return;
-    }
-
-
-    formulario.addEventListener(
+    formularioProducto.addEventListener(
         "submit",
-        function(event) {
+        function(evento) {
 
-            event.preventDefault();
+            evento.preventDefault();
 
 
-            const codigo =
+            let codigo =
                 document
-                    .getElementById("codigo-producto")
-                    .value
-                    .trim();
+                .getElementById("codigo-producto")
+                .value;
 
 
-            const nombre =
+            let nombre =
                 document
-                    .getElementById("nombre-producto")
-                    .value
-                    .trim();
+                .getElementById("nombre-producto")
+                .value;
 
 
-            const descripcion =
+            let precio =
                 document
-                    .getElementById("descripcion-producto")
-                    .value
-                    .trim();
+                .getElementById("precio-producto")
+                .value;
 
 
-            const precio =
+            let stock =
                 document
-                    .getElementById("precio-producto")
-                    .value;
+                .getElementById("stock-producto")
+                .value;
 
 
-            const stock =
+            let categoria =
                 document
-                    .getElementById("stock-producto")
-                    .value;
+                .getElementById("categoria-producto")
+                .value;
 
 
-            const stockCritico =
+            let correcto = true;
+
+
+            if (codigo.length < 3) {
+
                 document
-                    .getElementById("stock-critico")
-                    .value;
+                .getElementById("error-codigo-producto")
+                .innerHTML =
+                "El código debe tener mínimo 3 caracteres.";
 
-
-            const categoria =
-                document
-                    .getElementById("categoria-producto")
-                    .value;
-
-
-            const errorCodigo =
-                document.getElementById(
-                    "error-codigo-producto"
-                );
-
-
-            const errorNombre =
-                document.getElementById(
-                    "error-nombre-producto"
-                );
-
-
-            const errorDescripcion =
-                document.getElementById(
-                    "error-descripcion-producto"
-                );
-
-
-            const errorPrecio =
-                document.getElementById(
-                    "error-precio-producto"
-                );
-
-
-            const errorStock =
-                document.getElementById(
-                    "error-stock-producto"
-                );
-
-
-            const errorStockCritico =
-                document.getElementById(
-                    "error-stock-critico"
-                );
-
-
-            const errorCategoria =
-                document.getElementById(
-                    "error-categoria-producto"
-                );
-
-
-            // LIMPIAR ERRORES
-
-            errorCodigo.textContent = "";
-
-            errorNombre.textContent = "";
-
-            errorDescripcion.textContent = "";
-
-            errorPrecio.textContent = "";
-
-            errorStock.textContent = "";
-
-            errorStockCritico.textContent = "";
-
-            errorCategoria.textContent = "";
-
-
-            let valido = true;
-
-
-            // CÓDIGO
-
-            if (codigo === "") {
-
-                errorCodigo.textContent =
-                    "El código es obligatorio.";
-
-                valido = false;
-
-            } else if (
-                codigo.length < 3
-            ) {
-
-                errorCodigo.textContent =
-                    "El código debe tener mínimo 3 caracteres.";
-
-                valido = false;
+                correcto = false;
 
             }
 
 
-            // NOMBRE
+            if (nombre == "") {
 
-            if (nombre === "") {
+                document
+                .getElementById("error-nombre-producto")
+                .innerHTML =
+                "El nombre es obligatorio.";
 
-                errorNombre.textContent =
-                    "El nombre es obligatorio.";
-
-                valido = false;
-
-            } else if (
-                nombre.length > 100
-            ) {
-
-                errorNombre.textContent =
-                    "El nombre no puede superar 100 caracteres.";
-
-                valido = false;
+                correcto = false;
 
             }
 
 
-            // DESCRIPCIÓN
+            if (precio == "") {
 
-            if (
-                descripcion.length > 500
-            ) {
+                document
+                .getElementById("error-precio-producto")
+                .innerHTML =
+                "El precio es obligatorio.";
 
-                errorDescripcion.textContent =
-                    "La descripción no puede superar 500 caracteres.";
-
-                valido = false;
+                correcto = false;
 
             }
 
 
-            // PRECIO
+            if (stock == "") {
 
-            if (precio === "") {
+                document
+                .getElementById("error-stock-producto")
+                .innerHTML =
+                "El stock es obligatorio.";
 
-                errorPrecio.textContent =
-                    "El precio es obligatorio.";
-
-                valido = false;
-
-            } else if (
-                Number(precio) < 0
-            ) {
-
-                errorPrecio.textContent =
-                    "El precio no puede ser negativo.";
-
-                valido = false;
+                correcto = false;
 
             }
 
 
-            // STOCK
+            if (categoria == "") {
 
-            if (stock === "") {
+                document
+                .getElementById("error-categoria-producto")
+                .innerHTML =
+                "Selecciona una categoría.";
 
-                errorStock.textContent =
-                    "El stock es obligatorio.";
-
-                valido = false;
-
-            } else if (
-                Number(stock) < 0 ||
-                !Number.isInteger(Number(stock))
-            ) {
-
-                errorStock.textContent =
-                    "El stock debe ser un número entero igual o mayor a 0.";
-
-                valido = false;
+                correcto = false;
 
             }
 
 
-            // STOCK CRÍTICO
-
-            if (
-                stockCritico !== "" &&
-                (
-                    Number(stockCritico) < 0 ||
-                    !Number.isInteger(
-                        Number(stockCritico)
-                    )
-                )
-            ) {
-
-                errorStockCritico.textContent =
-                    "El stock crítico debe ser un número entero igual o mayor a 0.";
-
-                valido = false;
-
-            }
-
-
-            // CATEGORÍA
-
-            if (categoria === "") {
-
-                errorCategoria.textContent =
-                    "Debe seleccionar una categoría.";
-
-                valido = false;
-
-            }
-
-
-            if (valido) {
+            if (correcto == true) {
 
                 alert(
                     "Producto registrado correctamente."
                 );
 
-
-                formulario.reset();
+                formularioProducto.reset();
 
             }
 
@@ -1421,7 +940,7 @@ function prepararNuevoProducto() {
 
 
 // ==========================================
-// CARGAR FUNCIONES AL ABRIR LA PÁGINA
+// CARGAR PÁGINA
 // ==========================================
 
 document.addEventListener(
@@ -1431,16 +950,6 @@ document.addEventListener(
         mostrarProductos();
 
         mostrarCarrito();
-
-        cargarRegiones();
-
-        prepararLogin();
-
-        prepararRegistro();
-
-        prepararContacto();
-
-        prepararNuevoProducto();
 
     }
 );
