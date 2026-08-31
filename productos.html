@@ -13,6 +13,7 @@
 <body>
 
   <header>
+
     <h1>Factory.io</h1>
 
     <nav>
@@ -20,12 +21,13 @@
       <a href="productos.html">Productos</a> |
       <a href="carrito.html">Carrito</a> |
       <a href="nosotros.html">Nosotros</a> |
+      <a href="blogs.html">Blog</a> |
       <a href="contacto.html">Contacto</a> |
       <a href="login.html">Iniciar sesión</a> |
       <a href="registro.html">Registrarse</a>
     </nav>
-  </header>
 
+  </header>
 
   <main>
 
@@ -38,112 +40,20 @@
         estudio y entretenimiento.
       </p>
 
-
-      <!-- AUDIFONOS -->
-      <article>
-
-        <h3>Audífonos Bluetooth</h3>
-
-        <img
-          src="https://tse1.mm.bing.net/th/id/OIP.-LCuD3MfrWXLXGanVxAhzAHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
-          alt="Audífonos Bluetooth"
-          width="200">
-
-        <p>
-          Audífonos inalámbricos ideales para escuchar música
-          y realizar llamadas.
-        </p>
-
-        <p>Precio: $19.990</p>
-
-        <button onclick="agregarAlCarrito('Audífonos Bluetooth', 19990)">
-          Agregar al carrito
-        </button>
-
-      </article>
-
-
-      <!-- TECLADO -->
-      <article>
-
-        <h3>Teclado Gamer</h3>
-
-        <img
-          src="https://i5.walmartimages.com/asr/deab6f30-cf17-497d-a601-216b0adc0594.d8bd6c49024fab81e9f6a41f4c401f1b.jpeg?odnHeight=2000&odnWidth=2000&odnBg=ffffff"
-          alt="Teclado Gamer"
-          width="200">
-
-        <p>
-          Teclado cómodo con iluminación para trabajar
-          y jugar.
-        </p>
-
-        <p>Precio: $24.990</p>
-
-        <button onclick="agregarAlCarrito('Teclado Gamer', 24990)">
-          Agregar al carrito
-        </button>
-
-      </article>
-
-
-      <!-- MOUSE -->
-      <article>
-
-        <h3>Mouse Inalámbrico</h3>
-
-        <img
-          src="https://m.media-amazon.com/images/I/61SaytUeZWL._AC_.jpg"
-          alt="Mouse Inalámbrico"
-          width="200">
-
-        <p>
-          Mouse inalámbrico práctico para computadores
-          y notebooks.
-        </p>
-
-        <p>Precio: $12.990</p>
-
-        <button onclick="agregarAlCarrito('Mouse Inalámbrico', 12990)">
-          Agregar al carrito
-        </button>
-
-      </article>
-
-
-      <!-- PARLANTE -->
-      <article>
-
-        <h3>Parlante Bluetooth</h3>
-
-        <img
-          src="https://tse1.mm.bing.net/th/id/OIP.7H8CVE-sDmRELDgyDqp0cgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
-          alt="Parlante Bluetooth"
-          width="200">
-
-        <p>
-          Parlante portátil con conexión Bluetooth
-          y batería recargable.
-        </p>
-
-        <p>Precio: $29.990</p>
-
-        <button onclick="agregarAlCarrito('Parlante Bluetooth', 29990)">
-          Agregar al carrito
-        </button>
-
-      </article>
+      <!-- Los productos se cargan desde JavaScript -->
+      <div id="lista-productos"></div>
 
     </section>
 
   </main>
 
-
   <footer>
-    <p>&copy; 2026 Factory.io</p>
-    <p>Productos electrónicos y tecnología.</p>
-  </footer>
 
+    <p>&copy; 2026 Factory.io</p>
+
+    <p>Productos electrónicos y tecnología.</p>
+
+  </footer>
 
   <script src="js/validaciones.js"></script>
 

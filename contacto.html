@@ -1,24 +1,123 @@
 <!doctype html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Contacto - Factory.io</title>
+
   <link rel="stylesheet" href="css/estilos.css">
 </head>
+
 <body>
+
+  <header>
+
+    <h1>Factory.io</h1>
+
+    <nav>
+      <a href="index.html">Inicio</a> |
+      <a href="productos.html">Productos</a> |
+      <a href="carrito.html">Carrito</a> |
+      <a href="nosotros.html">Nosotros</a> |
+      <a href="blogs.html">Blog</a> |
+      <a href="contacto.html">Contacto</a> |
+      <a href="login.html">Iniciar sesión</a> |
+      <a href="registro.html">Registrarse</a>
+    </nav>
+
+  </header>
+
+
   <main>
-    <h1>Contacto</h1>
-    <form id="contacto-form">
-      <label for="nombre">Nombre:</label>
-      <input id="nombre" name="nombre" type="text" required>
-      <label for="email">Correo:</label>
-      <input id="email" name="email" type="email" required>
-      <label for="mensaje">Mensaje:</label>
-      <textarea id="mensaje" name="mensaje" required></textarea>
-      <button type="submit">Enviar</button>
-    </form>
+
+    <section>
+
+      <h2>Contacto</h2>
+
+      <p>
+        Si tienes alguna duda o consulta,
+        envíanos un mensaje.
+      </p>
+
+
+      <form id="form-contacto">
+
+        <!-- NOMBRE -->
+        <div>
+
+          <label for="nombre-contacto">Nombre:</label>
+
+          <input
+            type="text"
+            id="nombre-contacto"
+            maxlength="100"
+            autocomplete="name"
+            placeholder="Ingresa tu nombre">
+
+          <p id="error-nombre-contacto"></p>
+
+        </div>
+
+
+        <!-- CORREO -->
+        <div>
+
+          <label for="correo-contacto">Correo electrónico:</label>
+
+          <input
+            type="email"
+            id="correo-contacto"
+            maxlength="100"
+            autocomplete="email"
+            placeholder="ejemplo@gmail.com">
+
+          <p id="error-correo-contacto"></p>
+
+        </div>
+
+
+        <!-- COMENTARIO -->
+        <div>
+
+          <label for="comentario-contacto">Comentario:</label>
+
+          <textarea
+            id="comentario-contacto"
+            maxlength="500"
+            rows="6"
+            placeholder="Escribe tu mensaje"></textarea>
+
+          <p id="error-comentario-contacto"></p>
+
+        </div>
+
+
+        <button type="submit">
+          Enviar mensaje
+        </button>
+
+      </form>
+
+    </section>
+
   </main>
+
+
+  <footer>
+
+    <p>&copy; 2026 Factory.io</p>
+
+    <p>Productos electrónicos y tecnología.</p>
+
+    <p>Contacto: contacto@factoryio.cl</p>
+
+  </footer>
+
+
   <script src="js/validaciones.js"></script>
+
 </body>
+
 </html>

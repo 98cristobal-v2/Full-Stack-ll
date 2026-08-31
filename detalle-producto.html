@@ -1,16 +1,202 @@
 <!doctype html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Detalle Producto - Factory.io</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Detalle de Productos - Factory.io</title>
+
   <link rel="stylesheet" href="css/estilos.css">
 </head>
+
 <body>
+
+  <header>
+
+    <h1>Factory.io</h1>
+
+    <nav>
+      <a href="index.html">Inicio</a> |
+      <a href="productos.html">Productos</a> |
+      <a href="carrito.html">Carrito</a> |
+      <a href="nosotros.html">Nosotros</a> |
+      <a href="blogs.html">Blog</a> |
+      <a href="contacto.html">Contacto</a> |
+      <a href="login.html">Iniciar sesión</a> |
+      <a href="registro.html">Registrarse</a>
+    </nav>
+
+  </header>
+
+
   <main>
-    <h1>Detalle del producto</h1>
-    <p>Información detallada del producto.</p>
+
+    <section>
+
+      <h2>Detalle de productos</h2>
+
+      <p>
+        Revisa las características de nuestros productos electrónicos.
+      </p>
+
+
+      <!-- AUDIFONOS -->
+      <article id="audifonos">
+
+        <h3>Audífonos Bluetooth</h3>
+
+        <img
+          src="https://placehold.co/300x200?text=Audifonos"
+          alt="Audífonos Bluetooth">
+
+        <p>
+          Audífonos inalámbricos ideales para escuchar música,
+          realizar llamadas y utilizar durante el estudio o trabajo.
+        </p>
+
+        <h4>Características</h4>
+
+        <ul>
+          <li>Conexión Bluetooth</li>
+          <li>Batería recargable</li>
+          <li>Micrófono incorporado</li>
+          <li>Compatible con celulares y computadores</li>
+        </ul>
+
+        <p><strong>Precio:</strong> $19.990</p>
+
+        <p><strong>Stock:</strong> Disponible</p>
+
+        <button onclick="agregarAlCarrito('Audífonos Bluetooth', 19990)">
+          Agregar al carrito
+        </button>
+
+      </article>
+
+
+      <!-- TECLADO -->
+      <article id="teclado">
+
+        <h3>Teclado Gamer</h3>
+
+        <img
+          src="https://placehold.co/300x200?text=Teclado"
+          alt="Teclado Gamer">
+
+        <p>
+          Teclado gamer cómodo para estudiar, trabajar
+          y disfrutar videojuegos.
+        </p>
+
+        <h4>Características</h4>
+
+        <ul>
+          <li>Conexión USB</li>
+          <li>Iluminación LED</li>
+          <li>Teclas multimedia</li>
+          <li>Compatible con Windows</li>
+        </ul>
+
+        <p><strong>Precio:</strong> $24.990</p>
+
+        <p><strong>Stock:</strong> Disponible</p>
+
+        <button onclick="agregarAlCarrito('Teclado Gamer', 24990)">
+          Agregar al carrito
+        </button>
+
+      </article>
+
+
+      <!-- MOUSE -->
+      <article id="mouse">
+
+        <h3>Mouse Inalámbrico</h3>
+
+        <img
+          src="https://placehold.co/300x200?text=Mouse"
+          alt="Mouse Inalámbrico">
+
+        <p>
+          Mouse inalámbrico práctico y cómodo para computadores
+          y notebooks.
+        </p>
+
+        <h4>Características</h4>
+
+        <ul>
+          <li>Conexión inalámbrica</li>
+          <li>Diseño cómodo</li>
+          <li>Bajo consumo de batería</li>
+          <li>Compatible con computadores y notebooks</li>
+        </ul>
+
+        <p><strong>Precio:</strong> $12.990</p>
+
+        <p><strong>Stock:</strong> Disponible</p>
+
+        <button onclick="agregarAlCarrito('Mouse Inalámbrico', 12990)">
+          Agregar al carrito
+        </button>
+
+      </article>
+
+
+      <!-- PARLANTE -->
+      <article id="parlante">
+
+        <h3>Parlante Bluetooth</h3>
+
+        <img
+          src="https://placehold.co/300x200?text=Parlante"
+          alt="Parlante Bluetooth">
+
+        <p>
+          Parlante portátil para escuchar música desde celulares,
+          tablets y computadores.
+        </p>
+
+        <h4>Características</h4>
+
+        <ul>
+          <li>Conexión Bluetooth</li>
+          <li>Batería recargable</li>
+          <li>Diseño portátil</li>
+          <li>Compatible con distintos dispositivos</li>
+        </ul>
+
+        <p><strong>Precio:</strong> $29.990</p>
+
+        <p><strong>Stock:</strong> Disponible</p>
+
+        <button onclick="agregarAlCarrito('Parlante Bluetooth', 29990)">
+          Agregar al carrito
+        </button>
+
+      </article>
+
+
+      <p>
+        <a href="productos.html">Volver a productos</a>
+      </p>
+
+    </section>
+
   </main>
+
+
+  <footer>
+
+    <p>&copy; 2026 Factory.io</p>
+
+    <p>Productos electrónicos y tecnología.</p>
+
+  </footer>
+
+
   <script src="js/validaciones.js"></script>
+
 </body>
+
 </html>
