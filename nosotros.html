@@ -1,16 +1,129 @@
 <!doctype html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Nosotros - Tienda Online</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nosotros - Factory.io</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
+
 <body>
-  <main>
-    <h1>Nosotros</h1>
-    <p>Información sobre el proyecto y el equipo.</p>
+
+  <!-- HEADER SEGÚN MOCKUP FIGURA 4 -->
+  <header class="header-tienda">
+    <div class="header-left">
+      <span class="logo-box"></span>
+      <span class="logo-text">Factory.io</span>
+    </div>
+
+    <nav class="nav-tienda">
+      <a href="index.html">Home</a> |
+      <a href="productos.html">Productos</a> |
+      <a href="nosotros.html" class="activo">Nosotros</a> |
+      <a href="blogs.html">Blogs</a> |
+      <a href="contacto.html">Contacto</a>
+    </nav>
+
+    <!-- BARRA DE SESIÓN -->
+       <div class="header-right" id="user-menu">
+      <a href="login.html">Iniciar sesión</a> | 
+      <a href="registro.html">Registrar usuario</a>
+    </div>
+
+    <div class="header-right">
+      <a href="carrito.html" class="cart-link">
+        <span class="cart-icon">🛒</span> Cart (<span id="cart-count">0</span>)
+      </a>
+    </div>
+
+  </header>
+  
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-container">
+
+    <div class="card-form-wireframe" style="max-width: 800px; margin: 0 auto;">
+      
+      <!-- 1. HISTORIA / QUIÉNES SOMOS -->
+      <section style="margin-bottom: 30px;">
+        <div class="form-wireframe-header">
+          <h2>Sobre Nosotros</h2>
+        </div>
+        <p style="margin-bottom: 15px; font-size: 0.95rem;">
+          En Factory.io nacimos con el objetivo de acercar la tecnología y la electrónica a todas las personas. 
+          Comenzamos como un pequeño proyecto universitario y hoy buscamos ofrecer productos de calidad para el trabajo, 
+          el estudio y el entretenimiento.
+        </p>
+        <div style="border: 2px solid #000; padding: 5px; background-color: #fff; text-align: center;">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600" alt="Equipo de trabajo Factory.io" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+        </div>
+      </section>
+
+      <!-- 2. MISIÓN Y VISIÓN -->
+      <section style="margin-bottom: 30px;">
+        <div class="form-wireframe-header">
+          <h2>Misión y Visión</h2>
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+          <h3 style="font-size: 0.9rem; text-transform: uppercase; font-weight: bold; margin-bottom: 5px;">Nuestra Misión</h3>
+          <p style="font-size: 0.95rem;">
+            Proveer accesorios y componentes electrónicos accesibles, garantizando una excelente experiencia 
+            de compra online y un servicio de soporte confiable para nuestros clientes.
+          </p>
+        </div>
+
+        <div>
+          <h3 style="font-size: 0.9rem; text-transform: uppercase; font-weight: bold; margin-bottom: 5px;">Nuestra Visión</h3>
+          <p style="font-size: 0.95rem;">
+            Convertirnos en una tienda líder a nivel nacional en venta de artículos tecnológicos, 
+            destacando por la innovación, la rapidez en los envíos y la atención personalizada.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. NUESTRO EQUIPO -->
+      <section style="margin-bottom: 30px;">
+        <div class="form-wireframe-header">
+          <h2>Nuestro Equipo</h2>
+        </div>
+        <p style="margin-bottom: 15px; font-size: 0.95rem;">
+          Contamos con un equipo multidisciplinario enfocado en la gestión de inventario, atención al cliente 
+          y desarrollo de plataformas web para asegurar que tu experiencia sea la mejor.
+        </p>
+        <div style="border: 2px solid #000; padding: 5px; background-color: #fff; text-align: center;">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600" alt="Integrantes del equipo" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+        </div>
+      </section>
+
+      <!-- 4. VALORES -->
+      <section>
+        <div class="form-wireframe-header">
+          <h2>Nuestros Valores</h2>
+        </div>
+        <ul style="padding-left: 20px; font-size: 0.95rem; line-height: 1.8;">
+          <li><strong>Honestidad:</strong> Transparencia total en nuestros precios y especificaciones de productos.</li>
+          <li><strong>Calidad:</strong> Probamos y seleccionamos cada artículo de nuestro catálogo.</li>
+          <li><strong>Compromiso:</strong> Respuesta rápida ante dudas o inconvenientes con tus pedidos.</li>
+        </ul>
+      </section>
+
+    </div>
+
   </main>
+
+  <footer class="footer-tienda">
+    <div class="footer-col">
+      <p>&copy; 2026 Factory.io - Productos electrónicos y tecnología.</p>
+    </div>
+    <div class="footer-col">
+      <p>Contacto: contacto@factoryio.cl</p>
+    </div>
+  </footer>
+
   <script src="js/validaciones.js"></script>
+
 </body>
+
 </html>

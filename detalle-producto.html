@@ -1,16 +1,119 @@
 <!doctype html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Detalle Producto - Tienda Online</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de Producto - Factory.io</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
+
 <body>
-  <main>
-    <h1>Detalle del producto</h1>
-    <p>Información detallada del producto.</p>
+
+  <!-- HEADER SEGÚN MOCKUP FIGURA 9 -->
+  <header class="header-tienda">
+    <div class="header-left">
+      <span class="logo-box"></span>
+      <span class="logo-text">Factory.io</span>
+    </div>
+
+    <nav class="nav-tienda">
+      <a href="index.html">Home</a> |
+      <a href="productos.html" class="activo">Productos</a> |
+      <a href="nosotros.html">Nosotros</a> |
+      <a href="blogs.html">Blogs</a> |
+      <a href="contacto.html">Contacto</a>
+    </nav>
+
+       <div class="header-right" id="user-menu">
+      <a href="login.html">Iniciar sesión</a> | 
+      <a href="registro.html">Registrar usuario</a>
+    </div>
+
+
+    <div class="header-right">
+      <a href="carrito.html" class="cart-link">
+        <span class="cart-icon">🛒</span> Cart (<span id="cart-count">0</span>)
+      </a>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-container">
+
+    <!-- BREADCRUMB DINÁMICO -->
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a> &gt; 
+      <a href="productos.html" id="bread-categoria">Categoría</a> &gt; 
+      <span id="bread-nombre">Cargando...</span>
+    </nav>
+
+    <!-- SECCIÓN DETALLE PRODUCTO -->
+    <section class="detalle-producto-grid">
+
+      <!-- COLUMNA IZQUIERDA: GALERÍA DE IMÁGENES -->
+      <div class="galeria-producto">
+        <div class="imagen-principal-box" id="img-principal-container">
+          <!-- JS inyectará la <img> principal aquí -->
+        </div>
+        <div class="miniaturas-container" id="miniaturas-container">
+          <!-- JS inyectará las <img> secundarias aquí -->
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: INFORMACIÓN Y COMPRA -->
+      <div class="info-producto">
+        <div class="producto-header">
+          <h1 class="producto-titulo" id="prod-nombre">Cargando producto...</h1>
+          <span class="producto-precio" id="prod-precio">$0</span>
+        </div>
+
+        <p class="producto-descripcion" id="prod-descripcion">
+          Cargando descripción del producto desde el sistema...
+        </p>
+
+        <div class="producto-acciones">
+          <div class="form-group-inline">
+            <label for="cantidad-prod">Cantidad</label>
+            <select id="cantidad-prod" class="select-cantidad">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn-wireframe btn-add-cart" id="btn-agregar-carrito">
+            Añadir al carrito
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECCIÓN PRODUCTOS RELACIONADOS -->
+    <section class="productos-relacionados-section">
+      <h2 class="subtitulo-relacionados">Related Products</h2>
+      
+      <div class="grid-relacionados" id="grid-relacionados-container">
+        <!-- JS renderizará los productos relacionados aquí -->
+      </div>
+    </section>
+
   </main>
+
+  <footer class="footer-tienda">
+    <div class="footer-col">
+      <p>&copy; 2026 Factory.io - Productos electrónicos y tecnología.</p>
+    </div>
+    <div class="footer-col">
+      <p>Contacto: contacto@factoryio.cl</p>
+    </div>
+  </footer>
+
   <script src="js/validaciones.js"></script>
+
 </body>
+
 </html>

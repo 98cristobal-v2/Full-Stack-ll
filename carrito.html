@@ -1,16 +1,64 @@
 <!doctype html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Carrito - Tienda Online</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi Carrito de Compras - Factory.io</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
+
 <body>
-  <main>
-    <h1>Carrito</h1>
-    <p>Artículos en el carrito (vacío).</p>
+
+  <header class="header-tienda">
+    <div class="logo">⬛ Site Name</div>
+    <nav class="nav-tienda">
+      <a href="index.html">Home</a> |
+      <a href="productos.html">Productos</a> |
+      <a href="nosotros.html">Nosotros</a> |
+      <a href="blogs.html">Blogs</a> |
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <!-- BARRA DE SESIÓN -->
+    <div class="header-right" id="user-menu">
+      <a href="login.html">Iniciar sesión</a> | 
+      <a href="registro.html">Registrar usuario</a>
+    </div>
+    <div class="cart-icon">
+      🛒 Cart (<span id="cart-count">0</span>)
+    </div>
+  </header>
+
+  <main class="container-carrito">
+    <h1>Mi carrito de compras</h1>
+
+    <div class="layout-carrito">
+      <!-- LISTA DE PRODUCTOS -->
+      <section class="lista-items" id="lista-carrito">
+        <!-- Se renderiza desde JS -->
+      </section>
+
+      <!-- RESUMEN Y PAGAR -->
+      <aside class="resumen-carrito">
+        <div class="total-box">
+          <span>TOTAL:</span>
+          <strong id="cart-total">$0</strong>
+        </div>
+
+        <div class="cupon-box">
+          <label for="cupon">Ingrese el cupón de descuento</label>
+          <div class="cupon-input">
+            <input type="text" id="cupon" placeholder="Código">
+            <button id="btn-cupon">APLICAR</button>
+          </div>
+        </div>
+
+        <button id="btn-pagar" class="btn-pagar">PAGAR</button>
+      </aside>
+    </div>
   </main>
+
   <script src="js/validaciones.js"></script>
 </body>
+
 </html>

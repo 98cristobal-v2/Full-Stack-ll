@@ -1,16 +1,104 @@
 <!doctype html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Blogs - Tienda Online</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blogs - Factory.io</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
+
 <body>
-  <main>
-    <h1>Blogs</h1>
-    <p>Entradas y noticias.</p>
+
+  <!-- HEADER SEGÚN MOCKUP FIGURA 6 -->
+  <header class="header-tienda">
+    <div class="header-left">
+      <span class="logo-box"></span>
+      <span class="logo-text">Factory.io</span>
+    </div>
+
+    <nav class="nav-tienda">
+      <a href="index.html">Home</a> |
+      <a href="productos.html">Productos</a> |
+      <a href="nosotros.html">Nosotros</a> |
+      <a href="blogs.html" class="activo">Blogs</a> |
+      <a href="contacto.html">Contacto</a>
+    </nav>
+
+    <!-- BARRA DE SESIÓN -->
+    <div class="header-right" id="user-menu">
+      <a href="login.html">Iniciar sesión</a> | 
+      <a href="registro.html">Registrar usuario</a>
+    </div>
+
+
+    <div class="header-right">
+      <a href="carrito.html" class="cart-link">
+        <span class="cart-icon">🛒</span> Cart (<span id="cart-count">0</span>)
+      </a>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-container">
+
+    <h1 class="titulo-seccion">NOTICIAS IMPORTANTES</h1>
+
+    <div class="blogs-container">
+
+      <!-- CASO CURIOSO #1 -->
+      <article class="card-blog-wireframe">
+        <div class="blog-info">
+          <div>
+            <h2>CASO CURIOSO #1</h2>
+            <p>
+              Descubre cómo la optimización de hardware y nuevas arquitecturas de microcontroladores están cambiando el desarrollo de proyectos electrónicos a nivel global.
+            </p>
+          </div>
+          <a href="blog-detalle-1.html" class="btn-wireframe btn-ver-caso">
+            VER CASO ▼
+          </a>
+        </div>
+
+        <div class="blog-img-box">
+          <span class="placeholder-icon">☒</span>
+        </div>
+      </article>
+
+      <!-- CASO CURIOSO #2 -->
+      <article class="card-blog-wireframe">
+        <div class="blog-info">
+          <div>
+            <h2>CASO CURIOSO #2</h2>
+            <p>
+              Guía técnica sobre la integración de sistemas embebidos e iluminación direccionable en entornos automatizados para el hogar.
+            </p>
+          </div>
+          <a href="blog-detalle-2.html" class="btn-wireframe btn-ver-caso">
+            VER CASO ▼
+          </a>
+        </div>
+
+        <div class="blog-img-box">
+          <span class="placeholder-icon">☒</span>
+        </div>
+      </article>
+
+    </div>
+
   </main>
+
+  <footer class="footer-tienda">
+    <div class="footer-col">
+      <p>&copy; 2026 Factory.io - Productos electrónicos y tecnología.</p>
+    </div>
+    <div class="footer-col">
+      <p>Contacto: contacto@factoryio.cl</p>
+    </div>
+  </footer>
+
   <script src="js/validaciones.js"></script>
+
 </body>
+
 </html>

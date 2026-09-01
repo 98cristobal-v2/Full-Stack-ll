@@ -1,144 +1,76 @@
 <!doctype html>
-<!-- Define que el documento usa el estándar HTML5 -->
 <html lang="es">
-<!-- Inicio de la página HTML y define el idioma español -->
 
 <head>
-  <!-- Información de configuración que el usuario no ve directamente -->
   <meta charset="utf-8">
-  <!-- Permite mostrar acentos y caracteres especiales (como la ñ) -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Adapta la pantalla a dispositivos móviles y escritorios -->
-  
-  <title>Catálogo de Productos - MainCraft</title>
-  <!-- Título que aparece en la pestaña del navegador -->
-  
+  <title>Productos - Factory.io</title>
   <link rel="stylesheet" href="css/estilos.css">
-  <!-- Enlace al archivo de estilos CSS compartido -->
 </head>
 
 <body>
-  <!-- Contenido visible de la página web -->
 
-  <!-- ENCABEZADO PRINCIPAL DE LA PÁGINA -->
-  <header>
-    <!-- Contenedor del logo y nombre de la marca -->
-    <div class="logo">
-      <img src="img/logo.png" alt="Logo MainCraft" width="120">
-      <h1>MainCraft</h1>
-    </div>
-
-    <!-- Menú de navegación entre páginas -->
-    <nav>
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="productos.html">Productos</a></li>
-        <li><a href="nosotros.html">Nosotros</a></li>
-        <li><a href="blogs.html">Blogs</a></li>
-        <li><a href="contacto.html">Contacto</a></li>
-        <li><a href="login.html">Iniciar Sesión</a></li>
-        <li><a href="registro.html">Registro</a></li>
-      </ul>
+  <!-- HEADER PRINCIPAL (Mismo diseño que Index y Carrito) -->
+  <header class="header-tienda">
+    <div class="logo">⬛ Factory.io</div>
+    
+    <nav class="nav-tienda">
+      <a href="index.html">Home</a> |
+      <a href="productos.html" class="activo">Productos</a> |
+      <a href="nosotros.html">Nosotros</a> |
+      <a href="blogs.html">Blogs</a> |
+      <a href="contacto.html">Contacto</a>
     </nav>
 
-    <!-- Enlace al carrito de compras -->
-    <div class="carrito-icono">
-      <a href="carrito.html">🛒 Carrito (0)</a>
+    <!-- BARRA DE SESIÓN -->
+    <div class="header-right" id="user-menu">
+      <a href="login.html">Iniciar sesión</a> | 
+      <a href="registro.html">Registrar usuario</a>
+    </div>
+
+    <div class="cart-icon">
+      <a href="carrito.html" style="text-decoration: none; color: inherit;">
+        🛒 Cart (<span id="cart-count">0</span>)
+      </a>
     </div>
   </header>
 
-  <!-- CONTENIDO PRINCIPAL DE LA PÁGINA DE PRODUCTOS -->
-  <main>
+  <main class="main-container">
+    
+    <!-- SECCIÓN PRODUCTOS -->
+    <section class="productos-seccion">
+      <h1 style="text-align: center; margin-bottom: 25px; font-size: 1.8rem;">PRODUCTOS</h1>
 
-    <!-- TÍTULO DE LA SECCIÓN -->
-    <section class="encabezado-catalogo">
-      <h2>Catálogo de Componentes y Robótica</h2>
-      <p>Explora nuestros microcontroladores, sensores y suministros para tus proyectos Maker.</p>
-    </section>
-
-    <!-- SECCIÓN DE FILTROS / CATEGORÍAS -->
-    <section class="filtros-categoria">
-      <h3>Filtrar por Categoría:</h3>
-      <!-- Enlaces para filtrar o navegar por categorías de electrónica -->
-      <ul>
-        <li><a href="#">Todos</a></li>
-        <li><a href="#">Microcontroladores</a></li>
-        <li><a href="#">Sensores</a></li>
-        <li><a href="#">Iluminación LED</a></li>
-        <li><a href="#">Protoboard y Cables</a></li>
-      </ul>
-    </section>
-
-    <!-- GRILLA / LISTADO COMPLETO DE PRODUCTOS -->
-    <section class="lista-productos-catalogo">
-      <!-- Contenedor flex con la grilla de productos -->
-      <div class="contenedor-productos">
-
-        <!-- Producto 1: ESP32 -->
-        <article class="tarjeta-producto">
-          <img src="img/esp32.jpg" alt="Módulo ESP32 Wi-Fi Bluetooth" width="150">
-          <h3>Módulo ESP32 Wi-Fi + BT</h3>
-          <p class="descripcion">Placa de desarrollo 30 pines CP2102 ideal para proyectos IoT.</p>
-          <p class="precio">$6.990</p>
-          <a href="detalle-producto.html">Ver Detalle</a>
-        </article>
-
-        <!-- Producto 2: Tira LED WS2812B -->
-        <article class="tarjeta-producto">
-          <img src="img/tira-led.jpg" alt="Tira LED RGB WS2812B 5M" width="150">
-          <h3>Tira LED RGB WS2812B (5m)</h3>
-          <p class="descripcion">Iluminación direccionable pixel por pixel a 5V para escaleras o decoraciones.</p>
-          <p class="precio">$14.990</p>
-          <a href="detalle-producto.html">Ver Detalle</a>
-        </article>
-
-        <!-- Producto 3: Sensor Ultrasónico -->
-        <article class="tarjeta-producto">
-          <img src="img/sensor-ultrasonico.jpg" alt="Sensor Ultrasónico HC-SR04" width="150">
-          <h3>Sensor Ultrasónico HC-SR04</h3>
-          <p class="descripcion">Módulo medidor de distancia mediante ultrasonido para robótica.</p>
-          <p class="precio">$2.490</p>
-          <a href="detalle-producto.html">Ver Detalle</a>
-        </article>
-
-        <!-- Producto 4: Kit Cables Jumper -->
-        <article class="tarjeta-producto">
-          <img src="img/jumpers.jpg" alt="Kit Cables Jumper 120 piezas" width="150">
-          <h3>Kit Cables Jumper (120 uds)</h3>
-          <p class="descripcion">Cables de conexión Macho-Macho, Macho-Hembra y Hembra-Hembra.</p>
-          <p class="precio">$4.990</p>
-          <a href="detalle-producto.html">Ver Detalle</a>
-        </article>
-
-        <!-- Producto 5: Fuente de Poder 5V -->
-        <article class="tarjeta-producto">
-          <img src="img/fuente-5v.jpg" alt="Fuente de Poder 5V 10A" width="150">
-          <h3>Fuente de Poder 5V 10A</h3>
-          <p class="descripcion">Fuente conmutada de alta eficiencia para microcontroladores y tiras LED.</p>
-          <p class="precio">$12.990</p>
-          <a href="detalle-producto.html">Ver Detalle</a>
-        </article>
-
-        <!-- Producto 6: Protoboard 830 -->
-        <article class="tarjeta-producto">
-          <img src="img/protoboard.jpg" alt="Protoboard 830 Puntos" width="150">
-          <h3>Protoboard 830 Puntos</h3>
-          <p class="descripcion">Tablero de pruebas de circuitos sin soldadura con rieles de alimentación.</p>
-          <p class="precio">$3.500</p>
-          <a href="detalle-producto.html">Ver Detalle</a>
-        </article>
-
+      <!-- Contenedor donde JS inyectará las tarjetas -->
+      <div class="grid-productos" id="lista-productos">
+        <!-- Renderizado vía JS según reglas de negocio -->
       </div>
     </section>
 
   </main>
 
-  <!-- PIE DE PÁGINA (Footer) -->
-  <footer>
-    <p>&copy; 2026 MainCraft - Electrónica & Robótica</p>
+  <!-- FOOTER -->
+  <footer class="footer-tienda">
+    <div class="footer-col">
+      <p><strong>Factory.io</strong></p>
+      <div class="metodos-pago">
+        <span>VISA</span> | <span>MC</span> | <span>AMEX</span>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <a href="#">Category X</a> | <a href="#">Category Y</a> | <a href="#">Category Z</a>
+    </div>
+
+    <div class="footer-col newsletter">
+      <label for="news-email">Stay In Touch! Join our Newsletter.</label>
+      <div class="news-input">
+        <input type="email" id="news-email" placeholder="Enter Email">
+        <button type="button">Subscribe</button>
+      </div>
+    </div>
   </footer>
 
-  <!-- Archivo de JavaScript para validaciones -->
   <script src="js/validaciones.js"></script>
 </body>
 

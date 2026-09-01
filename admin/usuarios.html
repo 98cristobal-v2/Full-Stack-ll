@@ -1,16 +1,57 @@
 <!doctype html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Admin - Usuarios</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestión de Usuarios - Factory.io</title>
   <link rel="stylesheet" href="../css/estilos.css">
 </head>
-<body>
-  <main>
-    <h1>Gestión de Usuarios</h1>
-    <p>Listado de usuarios y roles.</p>
+
+<body class="body-admin">
+
+  <aside class="sidebar-admin">
+    <div>
+      <h2>⚡ Factory.io</h2>
+      <nav class="nav-admin">
+        <ul>
+          <li><a href="index-admin.html">🏠 Dashboard</a></li>
+          <li><a href="productos.html">📦 Productos</a></li>
+          <li><a href="usuarios.html" class="activo">👥 Usuarios</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="logout-container">
+      <a href="../index.html" class="btn-logout">🚪 Cerrar Sesión</a>
+    </div>
+  </aside>
+
+  <main class="main-admin">
+    <header class="header-admin">
+      <h1>Usuarios</h1>
+      <a href="nuevo-usuario.html" class="btn-nuevo">+ NUEVO USUARIO</a>
+    </header>
+
+    <section class="tabla-container">
+      <table class="tabla-admin">
+        <thead>
+          <tr>
+            <th>RUN</th>
+            <th>Nombre Completo</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Ubicación</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-usuarios-body">
+          <!-- Se puebla dinámicamente -->
+        </tbody>
+      </table>
+    </section>
   </main>
+
   <script src="../js/validaciones.js"></script>
 </body>
+
 </html>

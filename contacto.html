@@ -1,24 +1,98 @@
 <!doctype html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Contacto - Tienda Online</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto - Factory.io</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
+
 <body>
-  <main>
-    <h1>Contacto</h1>
-    <form id="contacto-form">
-      <label for="nombre">Nombre:</label>
-      <input id="nombre" name="nombre" type="text" required>
-      <label for="email">Correo:</label>
-      <input id="email" name="email" type="email" required>
-      <label for="mensaje">Mensaje:</label>
-      <textarea id="mensaje" name="mensaje" required></textarea>
-      <button type="submit">Enviar</button>
-    </form>
+
+  <!-- HEADER SEGÚN MOCKUP FIGURA 7 -->
+  <header class="header-tienda">
+    <div class="header-left">
+      <span class="logo-box"></span>
+      <span class="logo-text">Factory.io</span>
+    </div>
+
+    <nav class="nav-tienda">
+      <a href="index.html">Home</a> |
+      <a href="productos.html">Productos</a> |
+      <a href="nosotros.html">Nosotros</a> |
+      <a href="blogs.html">Blogs</a> |
+      <a href="contacto.html" class="activo">Contacto</a>
+    </nav>
+
+    <!-- BARRA DE SESIÓN -->
+    <div class="header-right" id="user-menu">
+      <a href="login.html">Iniciar sesión</a> | 
+      <a href="registro.html">Registrar usuario</a>
+    </div>
+
+
+    <div class="header-right">
+      <a href="carrito.html" class="cart-link">
+        <span class="cart-icon">🛒</span> Cart (<span id="cart-count">0</span>)
+      </a>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL / FORMULARIO CONTACTO -->
+  <main class="main-container">
+
+    <!-- SECCIÓN DE LOGO Y NOMBRE DE EMPRESA (FIGURA 7) -->
+    <div class="brand-wireframe-header">
+      <div class="logo-placeholder-box">
+        <span class="placeholder-icon">☒</span>
+      </div>
+      <h1 class="brand-title">Factory.io</h1>
+    </div>
+
+    <!-- FORMULARIO CONTACTO WIREFRAME -->
+    <section class="card-form-wireframe">
+      <div class="form-wireframe-header">
+        <h2>FORMULARIO DE CONTACTOS</h2>
+      </div>
+
+      <form id="form-contacto">
+
+        <div class="form-group-wireframe">
+          <label for="nombre-contacto">NOMBRE COMPLETO</label>
+          <input type="text" id="nombre-contacto" name="nombre" placeholder="Tu nombre completo" required>
+        </div>
+
+        <div class="form-group-wireframe">
+          <label for="correo-contacto">CORREO</label>
+          <input type="email" id="correo-contacto" name="correo" placeholder="ejemplo@duoc.cl" required>
+        </div>
+
+        <div class="form-group-wireframe">
+          <label for="mensaje-contacto">CONTENIDO</label>
+          <textarea id="mensaje-contacto" name="mensaje" rows="4" placeholder="Escribe tu mensaje aquí..." required></textarea>
+        </div>
+
+        <div class="form-btn-container">
+          <button type="submit" class="btn-wireframe">ENVIAR MENSAJE</button>
+        </div>
+
+      </form>
+    </section>
+
   </main>
+
+  <footer class="footer-tienda">
+    <div class="footer-col">
+      <p>&copy; 2026 Factory.io - Productos electrónicos y tecnología.</p>
+    </div>
+    <div class="footer-col">
+      <p>Contacto: contacto@factoryio.cl</p>
+    </div>
+  </footer>
+
   <script src="js/validaciones.js"></script>
+
 </body>
+
 </html>

@@ -1,22 +1,101 @@
 <!doctype html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Admin - Nuevo Usuario</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuevo Usuario - Factory.io</title>
   <link rel="stylesheet" href="../css/estilos.css">
 </head>
-<body>
-  <main>
-    <h1>Nuevo Usuario</h1>
-    <form id="nuevo-usuario-form">
-      <label for="nombre">Nombre:</label>
-      <input id="nombre" name="nombre" type="text" required>
-      <label for="email">Correo:</label>
-      <input id="email" name="email" type="email" required>
-      <button type="submit">Crear</button>
-    </form>
+
+<body class="body-admin">
+
+  <aside class="sidebar-admin">
+    <div>
+      <h2>⚡ Factory.io</h2>
+      <nav class="nav-admin">
+        <ul>
+          <li><a href="index-admin.html">🏠 Dashboard</a></li>
+          <li><a href="productos.html">📦 Productos</a></li>
+          <li><a href="usuarios.html" class="activo">👥 Usuarios</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="logout-container">
+      <a href="../index.html" class="btn-logout">🚪 Cerrar Sesión</a>
+    </div>
+  </aside>
+
+  <main class="main-admin">
+    <header class="header-admin">
+      <h1>NUEVO USUARIO</h1>
+      <a href="usuarios.html" class="btn-nuevo">⬅ Volver a Usuarios</a>
+    </header>
+
+    <div class="form-container-admin">
+      <form id="form-nuevo-usuario">
+        
+        <div class="campo">
+          <label for="usr-run">RUN (* Sin puntos ni guion, Ej: 19011022K):</label>
+          <input type="text" id="usr-run" maxlength="9" placeholder="19011022K">
+        </div>
+
+        <div class="campo">
+          <label for="usr-nombre">Nombre (*):</label>
+          <input type="text" id="usr-nombre" maxlength="50" placeholder="Ej: Juan">
+        </div>
+
+        <div class="campo">
+          <label for="usr-apellidos">Apellidos (*):</label>
+          <input type="text" id="usr-apellidos" maxlength="100" placeholder="Ej: Pérez González">
+        </div>
+
+        <div class="campo">
+          <label for="usr-correo">Correo Electrónico (*):</label>
+          <input type="email" id="usr-correo" maxlength="100" placeholder="usuario@duoc.cl">
+        </div>
+
+        <div class="campo">
+          <label for="usr-fnac">Fecha Nacimiento (Opcional):</label>
+          <input type="date" id="usr-fnac">
+        </div>
+
+        <div class="campo">
+          <label for="usr-rol">Tipo de Usuario (*):</label>
+          <select id="usr-rol">
+            <option value="">-- Seleccione Rol --</option>
+            <option value="Administrador">Administrador</option>
+            <option value="Cliente">Cliente</option>
+            <option value="Vendedor">Vendedor</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="usr-region">Región (*):</label>
+          <select id="usr-region">
+            <option value="">-- Seleccione Región --</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="usr-comuna">Comuna (*):</label>
+          <select id="usr-comuna" disabled>
+            <option value="">-- Seleccione Primero Región --</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="usr-direccion">Dirección (*):</label>
+          <input type="text" id="usr-direccion" maxlength="300" placeholder="Ej: Av. Siempreviva 123">
+        </div>
+
+        <button type="submit" class="btn-guardar">Guardar Usuario</button>
+
+      </form>
+    </div>
   </main>
+
   <script src="../js/validaciones.js"></script>
 </body>
+
 </html>
