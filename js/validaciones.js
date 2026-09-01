@@ -738,6 +738,36 @@ document.addEventListener('DOMContentLoaded', function() {
       alert('¡Gracias por tu compra, ' + usuarioLogueado.nombre + '! Tu orden ha sido procesada.');
       localStorage.removeItem('carrito');
       window.location.href = 'index.html';
+
+      // --- NUEVO: DESCONTAR STOCK DE LOS PRODUCTOS ---
+      var productos = obtenerProductos();
+      
+      // Recorremos cada item que estaba en el carrito
+      carrito.forEach(function(itemCarrito) {
+        // Buscamos el producto correspondiente en la lista general de productos
+        var productoEnInventario = productos.find(function(p) {
+          return p.id === itemCarrito.id;
+        });
+
+        if (productoEnInventario) {
+          // Restamos la cantidad comprada al stock actual
+          productoEnInventario.stock -= itemCarrito.cantidad;
+          
+          // Por seguridad, evitamos que el stock quede en números negativos
+          if (productoEnInventario.stock < 0) {
+            productoEnInventario.stock = 0;
+          }
+        }
+      });
+
+      // Guardamos la lista de productos actualizada de vuelta en el localStorage
+      localStorage.setItem('productos', JSON.stringify(productos));
+      // ----------------------------------------------
+
+      alert('¡Gracias por tu compra, ' + usuarioLogueado.nombre + '! Tu orden ha sido procesada y el stock ha sido actualizado.');
+      localStorage.removeItem('carrito');
+      window.location.href = 'index.html';
+    });
     });
   }
 
