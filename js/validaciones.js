@@ -1,3 +1,81 @@
+
+// ==========================================
+// GESTIÓN DE DASHBOARD Y ÓRDENES (ADMIN / VENDEDOR)
+// ==========================================
+document.addEventListener('DOMContentLoaded', function() {
+  var usuarioLogueado = JSON.parse(localStorage.getItem('usuarioLogueado'));
+
+  // 1. Control de Roles (Si es Vendedor, ocultamos la opción de Usuarios)
+  if (usuarioLogueado) {
+    var saludoAdmin = document.getElementById('saludo-admin');
+    if (saludoAdmin) {
+      saludoAdmin.textContent = '¡HOLA ' + usuarioLogueado.rol.toUpperCase() + ' (' + usuarioLogueado.nombre + ')!';
+    }
+
+    if (usuarioLogueado.rol === 'Vendedor' || usuarioLogueado.rol === 'vendedor') {
+      var menuUsuariosLi = document.getElementById('menu-usuarios-li');
+      if (menuUsuariosLi) {
+        menuUsuariosLi.style.display = 'none'; // Oculta la pestaña de usuarios
+      }
+    }
+  }
+
+  // 2. Renderizar la tabla de órdenes en el Dashboard del Administrador/Vendedor
+  var tablaOrdenesBody = document.getElementById('tabla-ordenes-body');
+  if (tablaOrdenesBody) {
+    renderizarOrdenesAdmin();
+  }
+});
+
+function renderizarOrdenesAdmin() {
+  var tablaOrdenesBody = document.getElementById('tabla-ordenes-body');
+  if (!tablaOrdenesBody) return;
+
+  var ordenes = JSON.parse(localStorage.getItem('ordenes')) || [];
+
+  if (ordenes.length === 0) {
+    tablaOrdenesBody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 20px;">No hay compras registradas todavía.</td></tr>';
+    return;
+  }
+
+  var html = '';
+  ordenes.forEach(function(orden, index) {
+    html += '<tr style="border-bottom: 1px solid #eee;">' +
+      '<td style="padding: 10px;">#' + orden.id.toString().slice(-5) + '</td>' +
+      '<td style="padding: 10px;">' + orden.cliente + '</td>' +
+      '<td style="padding: 10px; font-size: 13px;">' + orden.detalle + '</td>' +
+      '<td style="padding: 10px; font-weight: bold;">$' + orden.total.toLocaleString('es-CL') + '</td>' +
+      '<td style="padding: 10px;">' +
+        '<span style="padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; ' + 
+        (orden.estado === 'Pendiente' ? 'background: #fff3cd; color: #856404;' : 
+         orden.estado === 'Enviado' ? 'background: #cce5ff; color: #004085;' : 'background: #d4edda; color: #155724;') + '">' + 
+          orden.estado + 
+        '</span>' +
+      '</td>' +
+      '<td style="padding: 10px;">' +
+        '<select onchange="cambiarEstadoOrden(' + orden.id + ', this.value)" style="padding: 5px; border-radius: 4px; border: 1px solid #ccc;">' +
+          '<option value="Pendiente" ' + (orden.estado === 'Pendiente' ? 'selected' : '') + '>Pendiente</option>' +
+          '<option value="Enviado" ' + (orden.estado === 'Enviado' ? 'selected' : '') + '>Enviado</option>' +
+          '<option value="Recibido" ' + (orden.estado === 'Recibido' ? 'selected' : '') + '>Recibido</option>' +
+        '</select>' +
+      '</td>' +
+    '</tr>';
+  });
+
+  tablaOrdenesBody.innerHTML = html;
+}
+
+function cambiarEstadoOrden(idOrden, nuevoEstado) {
+  var ordenes = JSON.parse(localStorage.getItem('ordenes')) || [];
+  var orden = ordenes.find(function(o) { return o.id === idOrden; });
+  
+  if (orden) {
+    orden.estado = nuevoEstado;
+    localStorage.setItem('ordenes', JSON.stringify(ordenes));
+    renderizarOrdenesAdmin(); // Recarga la tabla de inmediato
+  }
+}
+
 // ==========================================
 // 1. FUNCIONES UTILITARIAS Y VALIDACIONES
 // ==========================================
@@ -720,7 +798,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (cartTotal) cartTotal.textContent = '$' + totalPagar.toLocaleString('es-CL');
   }
 
-  if (btnPagar) {
+    if (btnPagar) {
     btnPagar.addEventListener('click', function() {
       var carrito = JSON.parse(localStorage.getItem('carrito')) || [];
       if (carrito.length === 0) {
@@ -735,41 +813,43 @@ document.addEventListener('DOMContentLoaded', function() {
         return;
       }
 
+      var productos = obtenerProductos();
+      var totalPagar = 0;
+      var resumenItems = [];
+
+      carrito.forEach(function(itemCarrito) {
+        var productoEnInventario = productos.find(function(p) { return p.id === itemCarrito.id; });
+        if (productoEnInventario) {
+          productoEnInventario.stock -= itemCarrito.cantidad;
+          if (productoEnInventario.stock < 0) productoEnInventario.stock = 0;
+        }
+        totalPagar += itemCarrito.precio * itemCarrito.cantidad;
+        resumenItems.push(itemCarrito.nombre + ' (x' + itemCarrito.cantidad + ')');
+      });
+
+      localStorage.setItem('productos', JSON.stringify(productos));
+
+      // --- GUARDAR LA ORDEN EN EL LOCALSTORAGE ---
+      var ordenes = JSON.parse(localStorage.getItem('ordenes')) || [];
+      var nuevaOrden = {
+        id: Date.now(),
+        cliente: usuarioLogueado.nombre + ' (' + usuarioLogueado.correo + ')',
+        detalle: resumenItems.join(', '),
+        total: totalPagar,
+        estado: 'Pendiente', // Estado inicial por defecto
+        fecha: new Date().toLocaleDateString()
+      };
+      ordenes.push(nuevaOrden);
+      localStorage.setItem('ordenes', JSON.stringify(ordenes));
+      // -------------------------------------------
+
       alert('¡Gracias por tu compra, ' + usuarioLogueado.nombre + '! Tu orden ha sido procesada.');
       localStorage.removeItem('carrito');
       window.location.href = 'index.html';
-
-      // --- NUEVO: DESCONTAR STOCK DE LOS PRODUCTOS ---
-      var productos = obtenerProductos();
-      
-      // Recorremos cada item que estaba en el carrito
-      carrito.forEach(function(itemCarrito) {
-        // Buscamos el producto correspondiente en la lista general de productos
-        var productoEnInventario = productos.find(function(p) {
-          return p.id === itemCarrito.id;
-        });
-
-        if (productoEnInventario) {
-          // Restamos la cantidad comprada al stock actual
-          productoEnInventario.stock -= itemCarrito.cantidad;
-          
-          // Por seguridad, evitamos que el stock quede en números negativos
-          if (productoEnInventario.stock < 0) {
-            productoEnInventario.stock = 0;
-          }
-        }
-      });
-
-      // Guardamos la lista de productos actualizada de vuelta en el localStorage
-      localStorage.setItem('productos', JSON.stringify(productos));
-      // ----------------------------------------------
-
-      alert('¡Gracias por tu compra, ' + usuarioLogueado.nombre + '! Tu orden ha sido procesada y el stock ha sido actualizado.');
-      localStorage.removeItem('carrito');
-      window.location.href = 'index.html';
-    
     });
   }
+
+
 
   renderizarCarrito();
 });
