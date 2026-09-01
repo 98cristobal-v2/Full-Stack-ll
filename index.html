@@ -12,8 +12,10 @@
 
   <!-- HEADER PRINCIPAL -->
   <header class="header-tienda">
-    
-    <div class="logo">⬛ Factory.io</div>
+    <div class="header-left">
+      <span class="logo-box"></span>
+      <span class="logo-text">Factory.io</span>
+    </div>
     
     <nav class="nav-tienda">
       <a href="index.html" class="activo">Home</a> |
@@ -29,17 +31,15 @@
       <a href="registro.html">Registrar usuario</a>
     </div>
 
-
-    <div class="cart-icon">
-      <a href="carrito.html" style="text-decoration: none; color: inherit;">
-        🛒 Cart (<span id="cart-count">0</span>)
+    <div class="header-right">
+      <a href="carrito.html" class="cart-link">
+        <span class="cart-icon">🛒</span> Cart (<span id="cart-count">0</span>)
       </a>
     </div>
   </header>
 
   <main class="main-container">
 
-    
     <!-- BANNER HERO PRINCIPAL -->
     <section class="hero-banner">
       <div class="hero-content">
@@ -56,35 +56,23 @@
     </section>
 
     <!-- GRILLA DE PRODUCTOS VACÍA PARA JS -->
-<section class="productos-seccion">
-  <h2>Productos Destacados</h2>
-  
-  <div class="grid-productos" id="grid-productos-index">
-    <!-- JS inyectará todas las tarjetas desde el localStorage aquí -->
-  </div>
-</section>
+    <section class="productos-seccion">
+      <h2>Productos Destacados</h2>
+      
+      <div class="grid-productos" id="grid-productos-index">
+        <!-- JS inyectará todas las tarjetas desde el localStorage aquí -->
+      </div>
+    </section>
 
   </main>
 
   <!-- FOOTER -->
   <footer class="footer-tienda">
     <div class="footer-col">
-      <p><strong>Factory.io</strong></p>
-      <div class="metodos-pago">
-        <span>VISA</span> | <span>MC</span> | <span>AMEX</span>
-      </div>
+      <p>&copy; 2026 Factory.io - Productos electrónicos y tecnología.</p>
     </div>
-
     <div class="footer-col">
-      <a href="#">Category X</a> | <a href="#">Category Y</a> | <a href="#">Category Z</a>
-    </div>
-
-    <div class="footer-col newsletter">
-      <label for="news-email">Stay In Touch! Join our Newsletter.</label>
-      <div class="news-input">
-        <input type="email" id="news-email" placeholder="Enter Email">
-        <button type="button">Subscribe</button>
-      </div>
+      <p>Contacto: contacto@factoryio.cl</p>
     </div>
   </footer>
 

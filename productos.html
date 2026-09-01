@@ -12,7 +12,10 @@
 
   <!-- HEADER PRINCIPAL (Mismo diseño que Index y Carrito) -->
   <header class="header-tienda">
-    <div class="logo">⬛ Factory.io</div>
+    <div class="header-left">
+      <span class="logo-box"></span>
+      <span class="logo-text">Factory.io</span>
+    </div>
     
     <nav class="nav-tienda">
       <a href="index.html">Home</a> |
@@ -28,9 +31,9 @@
       <a href="registro.html">Registrar usuario</a>
     </div>
 
-    <div class="cart-icon">
-      <a href="carrito.html" style="text-decoration: none; color: inherit;">
-        🛒 Cart (<span id="cart-count">0</span>)
+    <div class="header-right">
+      <a href="carrito.html" class="cart-link">
+        <span class="cart-icon">🛒</span> Cart (<span id="cart-count">0</span>)
       </a>
     </div>
   </header>
@@ -52,22 +55,10 @@
   <!-- FOOTER -->
   <footer class="footer-tienda">
     <div class="footer-col">
-      <p><strong>Factory.io</strong></p>
-      <div class="metodos-pago">
-        <span>VISA</span> | <span>MC</span> | <span>AMEX</span>
-      </div>
+      <p>&copy; 2026 Factory.io - Productos electrónicos y tecnología.</p>
     </div>
-
     <div class="footer-col">
-      <a href="#">Category X</a> | <a href="#">Category Y</a> | <a href="#">Category Z</a>
-    </div>
-
-    <div class="footer-col newsletter">
-      <label for="news-email">Stay In Touch! Join our Newsletter.</label>
-      <div class="news-input">
-        <input type="email" id="news-email" placeholder="Enter Email">
-        <button type="button">Subscribe</button>
-      </div>
+      <p>Contacto: contacto@factoryio.cl</p>
     </div>
   </footer>
 
