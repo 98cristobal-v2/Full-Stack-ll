@@ -7,34 +7,10 @@ function emailValido(email) {
   return re.test(email);
 }
 
-function runBasicoValido(run) {
-  const re = /^\d{7,8}-[\dKk]$/;
-  return re.test(run);
-}
-
-// Validar RUN sin puntos ni guion (7 a 9 caracteres, ej: 19011022K)
+// Validación simplificada: de 8 a 9 caracteres en total, sin puntos ni guion (ej: 19011022 o 19011022K)
 function runSinFormatoValido(run) {
   const re = /^[0-9]{7,8}[0-9kK]{1}$/;
-  if (!re.test(run)) return false;
-
-  var cuerpo = run.slice(0, -1);
-  var dvIngresado = run.slice(-1).toUpperCase();
-
-  var suma = 0;
-  var multiplicador = 2;
-
-  for (var i = cuerpo.length - 1; i >= 0; i--) {
-    suma += parseInt(cuerpo.charAt(i)) * multiplicador;
-    multiplicador = multiplicador === 7 ? 2 : multiplicador + 1;
-  }
-
-  var dvEsperado = 11 - (suma % 11);
-  var dvString = "";
-  if (dvEsperado === 11) dvString = "0";
-  else if (dvEsperado === 10) dvString = "K";
-  else dvString = dvEsperado.toString();
-
-  return dvIngresado === dvString;
+  return re.test(run);
 }
 
 // Arreglo de Regiones y Comunas de Chile (Metropolitana, Valparaíso y O'Higgins con todas sus comunas)
@@ -233,7 +209,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
   renderizarProductosCatálogo();
 
-  // Actualizar contador del carrito global en el header
   var carritoInit = JSON.parse(localStorage.getItem('carrito')) || [];
   var cartCountInit = document.getElementById('cart-count');
   if (cartCountInit) {
@@ -241,7 +216,6 @@ document.addEventListener('DOMContentLoaded', function() {
     cartCountInit.textContent = totalUnidadesInit;
   }
 
-  // Carga dinámica de regiones y comunas para formularios de administración (IDs antiguos: usr-region / usr-comuna)
   var selectRegionAdmin = document.getElementById('usr-region');
   var selectComunaAdmin = document.getElementById('usr-comuna');
 
@@ -278,7 +252,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Carga dinámica para el formulario de registro nuevo con 3 regiones (IDs actuales de registro.html)
   const selectRegionReg = document.getElementById('region');
   const selectComunaReg = document.getElementById('comuna');
 
@@ -293,7 +266,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     selectRegionReg.addEventListener('change', function() {
       const regionSeleccionada = this.value;
-      selectComunaReg.value = ""; // Limpiar input de comuna
+      selectComunaReg.value = "";
       
       const datalistComunas = document.getElementById('opciones-comunas');
       if (datalistComunas) {
@@ -312,14 +285,12 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Formulario de Creación / Edición de Usuario (Admin)
   var formNuevoUsuario = document.getElementById('form-nuevo-usuario');
   if (formNuevoUsuario) {
     const params = new URLSearchParams(window.location.search);
     const runEdicion = params.get('run');
     const tituloUsuarioHeader = document.querySelector('.form-wireframe-header h2') || document.getElementById('titulo-usuario');
 
-    // Si viene un RUN en la URL, estamos en MODO EDICIÓN
     if (runEdicion) {
       if (tituloUsuarioHeader) tituloUsuarioHeader.textContent = 'EDITAR USUARIO';
       var usuariosList = obtenerUsuarios();
@@ -329,7 +300,7 @@ document.addEventListener('DOMContentLoaded', function() {
         var inputRun = document.getElementById('usr-run');
         if (inputRun) {
           inputRun.value = usuarioAEditar.run || '';
-          inputRun.readOnly = true; // Bloquear el RUN para que no se altere la PK lógica
+          inputRun.readOnly = true;
         }
         if (document.getElementById('usr-nombre')) document.getElementById('usr-nombre').value = usuarioAEditar.nombre || '';
         if (document.getElementById('usr-apellidos')) document.getElementById('usr-apellidos').value = usuarioAEditar.apellidos || '';
@@ -339,7 +310,6 @@ document.addEventListener('DOMContentLoaded', function() {
         
         if (selectRegionAdmin && usuarioAEditar.region) {
           selectRegionAdmin.value = usuarioAEditar.region;
-          // Disparar evento change manual o cargar comunas para que se despliegue correctamente
           selectRegionAdmin.dispatchEvent(new Event('change'));
           if (selectComunaAdmin && usuarioAEditar.comuna) {
             selectComunaAdmin.value = usuarioAEditar.comuna;
@@ -362,8 +332,8 @@ document.addEventListener('DOMContentLoaded', function() {
       var comuna = document.getElementById('usr-comuna') ? document.getElementById('usr-comuna').value : '';
       var direccion = document.getElementById('usr-direccion') ? document.getElementById('usr-direccion').value.trim() : '';
 
-      if (!run || run.length < 7 || run.length > 9 || !runSinFormatoValido(run)) {
-        alert('RUN inválido. Ingrésalo sin puntos ni guion y verifica dígito (Ej: 19011022K).');
+      if (!run || !runSinFormatoValido(run)) {
+        alert('RUN inválido. Ingrésalo de 8 a 9 dígitos en total, sin puntos ni guion (Ej: 19011022K).');
         return;
       }
       if (!nombre || nombre.length > 50) {
@@ -382,7 +352,6 @@ document.addEventListener('DOMContentLoaded', function() {
       var usuarios = obtenerUsuarios();
 
       if (runEdicion) {
-        // Modo Edición: Actualizar usuario existente
         var indexUsr = usuarios.findIndex(u => u.run === runEdicion);
         if (indexUsr !== -1) {
           usuarios[indexUsr] = {
@@ -403,7 +372,6 @@ document.addEventListener('DOMContentLoaded', function() {
           window.location.href = 'usuarios.html';
         }
       } else {
-        // Modo Creación: Registrar nuevo usuario
         var existeRun = usuarios.some(u => u.run === run);
         if (existeRun) {
           alert('El RUN ingresado ya se encuentra registrado.');
@@ -431,7 +399,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Renderizar Tabla de Usuarios en Vista Admin
   var tablaUsuariosBody = document.getElementById('tabla-usuarios-body');
   if (tablaUsuariosBody) {
     var usuarios = obtenerUsuarios();
@@ -455,7 +422,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // Formulario de Registro de Usuario Público (registro.html)
   const registroForm = document.getElementById('registro-form');
   const mensajeError = document.getElementById('mensaje-error');
 
@@ -552,7 +518,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // Formulario de Contacto
   const contacto = document.getElementById('contacto-form');
   if (contacto) {
     contacto.addEventListener('submit', function(e) {
@@ -569,7 +534,9 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Formulario de Login
+  // ==========================================
+  // FORMULARIO DE LOGIN CORREGIDO (VERIFICA CORREO Y CONTRASEÑA)
+  // ==========================================
   var formLogin = document.getElementById('form-login') || document.getElementById('login-form');
   if (formLogin) {
     formLogin.addEventListener('submit', function(e) {
@@ -579,8 +546,10 @@ document.addEventListener('DOMContentLoaded', function() {
       var passInput = (document.getElementById('pass-login') || document.getElementById('password')).value.trim();
 
       var usuarios = obtenerUsuarios();
+      
+      // Validamos que tanto el correo como la contraseña coincidan con un usuario registrado
       var usuarioEncontrado = usuarios.find(function(u) {
-        return u.correo.toLowerCase() === correoInput;
+        return u.correo.toLowerCase() === correoInput && u.pass === passInput;
       });
 
       if (usuarioEncontrado) {
@@ -594,20 +563,17 @@ document.addEventListener('DOMContentLoaded', function() {
           window.location.href = 'index.html';
         }
       } else {
-        alert('Correo o contraseña incorrectos.');
+        alert('Correo o contraseña incorrectos. Por favor verifique sus datos.');
       }
     });
   }
 
- 
- // Formulario de Nuevo / Editar Producto (Admin)
   var formNuevoProd = document.getElementById('form-nuevo-producto') || document.getElementById('form-producto');
   if (formNuevoProd) {
     const params = new URLSearchParams(window.location.search);
     const idEdicion = params.get('id');
     const tituloVista = document.getElementById('titulo-vista');
 
-    // Si hay un ID en la URL, cargamos los datos para editar
     if (idEdicion) {
       if (tituloVista) tituloVista.textContent = 'EDITAR PRODUCTO';
       var productos = obtenerProductos();
@@ -649,7 +615,6 @@ document.addEventListener('DOMContentLoaded', function() {
       var productos = obtenerProductos();
 
       if (idEdicion) {
-        // Modo Edición: Actualizamos el registro existente en el localStorage
         var index = productos.findIndex(p => p.id == idEdicion);
         if (index !== -1) {
           productos[index] = {
@@ -668,7 +633,6 @@ document.addEventListener('DOMContentLoaded', function() {
           window.location.href = 'productos.html';
         }
       } else {
-        // Modo Creación: Agregamos un producto nuevo
         productos.push({
           id: Date.now(),
           codigo: codigo,
@@ -688,7 +652,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Renderizar Tabla de Productos (Admin)
   var tablaBody = document.getElementById('tabla-productos-body');
   if (tablaBody) {
     var productos = obtenerProductos();
@@ -710,7 +673,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // Lógica del Carrito y Pagos
   var listaCarrito = document.getElementById('lista-carrito');
   var cartTotal = document.getElementById('cart-total');
   var btnPagar = document.getElementById('btn-pagar');
@@ -831,27 +793,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 });
-// Lógica para actualizar la Navbar según el estado de sesión
-  var userMenuContainer = document.getElementById('user-menu');
-  if (userMenuContainer) {
-    var usuarioLogueado = JSON.parse(localStorage.getItem('usuarioLogueado'));
 
-    if (usuarioLogueado) {
-      // Si hay sesión activa, cambiamos el botón de login por su nombre y Cerrar Sesión
-      userMenuContainer.innerHTML = `
-        <span style="font-weight: bold; margin-right: 10px;">👤 Hola, ${usuarioLogueado.nombre}</span>
-        <a href="#" id="btn-cerrar-sesion" style="color: #d9534f; font-weight: bold; cursor: pointer;">Cerrar Sesión</a>
-      `;
+var userMenuContainer = document.getElementById('user-menu');
+if (userMenuContainer) {
+  var usuarioLogueado = JSON.parse(localStorage.getItem('usuarioLogueado'));
 
-      // Evento para cerrar sesión
-      var btnCerrarSesion = document.getElementById('btn-cerrar-sesion');
-      if (btnCerrarSesion) {
-        btnCerrarSesion.addEventListener('click', function(e) {
-          e.preventDefault();
-          localStorage.removeItem('usuarioLogueado');
-          alert('Has cerrado sesión correctamente.');
-          window.location.href = 'index.html';
-        });
-      }
+  if (usuarioLogueado) {
+    userMenuContainer.innerHTML = `
+      <span style="font-weight: bold; margin-right: 10px;">👤 Hola, ${usuarioLogueado.nombre}</span>
+      <a href="#" id="btn-cerrar-sesion" style="color: #d9534f; font-weight: bold; cursor: pointer;">Cerrar Sesión</a>
+    `;
+
+    var btnCerrarSesion = document.getElementById('btn-cerrar-sesion');
+    if (btnCerrarSesion) {
+      btnCerrarSesion.addEventListener('click', function(e) {
+        e.preventDefault();
+        localStorage.removeItem('usuarioLogueado');
+        alert('Has cerrado sesión correctamente.');
+        window.location.href = 'index.html';
+      });
     }
   }
+}
