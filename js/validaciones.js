@@ -767,7 +767,7 @@ document.addEventListener('DOMContentLoaded', function() {
       alert('¡Gracias por tu compra, ' + usuarioLogueado.nombre + '! Tu orden ha sido procesada y el stock ha sido actualizado.');
       localStorage.removeItem('carrito');
       window.location.href = 'index.html';
-    });
+    
     });
   }
 
