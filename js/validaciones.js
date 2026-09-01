@@ -429,6 +429,80 @@ document.addEventListener('DOMContentLoaded', function() {
 
       var usuarios = obtenerUsuarios();
 
+   var formNuevoUsuario = document.getElementById('form-nuevo-usuario');
+  if (formNuevoUsuario) {
+    const params = new URLSearchParams(window.location.search);
+    const runEdicion = params.get('run');
+    const tituloUsuarioHeader = document.querySelector('.form-wireframe-header h2') || document.getElementById('titulo-usuario');
+
+    if (runEdicion) {
+      if (tituloUsuarioHeader) tituloUsuarioHeader.textContent = 'EDITAR USUARIO';
+      var usuariosList = obtenerUsuarios();
+      var usuarioAEditar = usuariosList.find(u => u.run === runEdicion);
+
+      if (usuarioAEditar) {
+        var inputRun = document.getElementById('usr-run');
+        if (inputRun) {
+          inputRun.value = usuarioAEditar.run || '';
+          inputRun.readOnly = true;
+        }
+        if (document.getElementById('usr-nombre')) document.getElementById('usr-nombre').value = usuarioAEditar.nombre || '';
+        if (document.getElementById('usr-apellidos')) document.getElementById('usr-apellidos').value = usuarioAEditar.apellidos || '';
+        if (document.getElementById('usr-correo')) document.getElementById('usr-correo').value = usuarioAEditar.correo || '';
+        // Cargar contraseña si existe
+        if (document.getElementById('usr-pass')) document.getElementById('usr-pass').value = usuarioAEditar.pass || '';
+        if (document.getElementById('usr-fnac')) document.getElementById('usr-fnac').value = usuarioAEditar.fnac || '';
+        if (document.getElementById('usr-rol')) document.getElementById('usr-rol').value = usuarioAEditar.rol || 'Cliente';
+        
+        if (selectRegionAdmin && usuarioAEditar.region) {
+          selectRegionAdmin.value = usuarioAEditar.region;
+          selectRegionAdmin.dispatchEvent(new Event('change'));
+          if (selectComunaAdmin && usuarioAEditar.comuna) {
+            selectComunaAdmin.value = usuarioAEditar.comuna;
+          }
+        }
+        if (document.getElementById('usr-direccion')) document.getElementById('usr-direccion').value = usuarioAEditar.direccion || '';
+      }
+    }
+
+    formNuevoUsuario.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      var run = document.getElementById('usr-run').value.trim();
+      var nombre = document.getElementById('usr-nombre').value.trim();
+      var apellidos = document.getElementById('usr-apellidos') ? document.getElementById('usr-apellidos').value.trim() : '';
+      var correo = document.getElementById('usr-correo').value.trim();
+      var pass = document.getElementById('usr-pass') ? document.getElementById('usr-pass').value.trim() : ''; // <-- Capturamos la contraseña
+      var fnac = document.getElementById('usr-fnac') ? document.getElementById('usr-fnac').value : '';
+      var rol = document.getElementById('usr-rol').value;
+      var region = document.getElementById('usr-region') ? document.getElementById('usr-region').value : '';
+      var comuna = document.getElementById('usr-comuna') ? document.getElementById('usr-comuna').value : '';
+      var direccion = document.getElementById('usr-direccion') ? document.getElementById('usr-direccion').value.trim() : '';
+
+      if (!run || !runSinFormatoValido(run)) {
+        alert('RUN inválido. Ingrésalo de 8 a 9 dígitos en total, sin puntos ni guion (Ej: 19011022K).');
+        return;
+      }
+      if (!nombre || nombre.length > 50) {
+        alert('El Nombre es obligatorio (máx 50 caracteres).');
+        return;
+      }
+      if (!correo || correo.length > 100 || !emailValido(correo)) {
+        alert('Correo inválido. Debe usar @duoc.cl, @profesor.duoc.cl o @gmail.com.');
+        return;
+      }
+      // Validar contraseña obligatoria y de al menos 6 caracteres
+      if (!pass || pass.length < 6) {
+        alert('La contraseña es obligatoria y debe tener al menos 6 caracteres.');
+        return;
+      }
+      if (!rol) {
+        alert('Debe seleccionar un Tipo de Usuario.');
+        return;
+      }
+
+      var usuarios = obtenerUsuarios();
+
       if (runEdicion) {
         var indexUsr = usuarios.findIndex(u => u.run === runEdicion);
         if (indexUsr !== -1) {
@@ -438,7 +512,7 @@ document.addEventListener('DOMContentLoaded', function() {
             nombre: nombre,
             apellidos: apellidos,
             correo: correo,
-            pass: usuarios[indexUsr].pass || 'admin123',
+            pass: pass, // <-- Guardamos la contraseña actualizada
             fnac: fnac,
             rol: rol,
             region: region,
@@ -462,7 +536,7 @@ document.addEventListener('DOMContentLoaded', function() {
           nombre: nombre,
           apellidos: apellidos,
           correo: correo,
-          pass: 'admin123',
+          pass: pass, // <-- Guardamos la contraseña del nuevo usuario
           fnac: fnac,
           rol: rol,
           region: region,
@@ -476,6 +550,7 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
   }
+
 
   var tablaUsuariosBody = document.getElementById('tabla-usuarios-body');
   if (tablaUsuariosBody) {
