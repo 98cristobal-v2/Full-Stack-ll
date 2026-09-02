@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración - Nuevo Usuario</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <div class="diseno-admin">
+    <aside class="menu-lateral">
+      <h2>⚙️ Panel Admin</h2>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="usuarios.html" class="activo">Usuarios</a></li>
+        <li><a href="../index.html">Ver tienda</a></li>
+        <li><a href="../login.html">Cerrar sesión</a></li>
+      </ul>
+    </aside>
+    <main class="contenido-admin">
+      <div class="encabezado-admin">
+        <h1>Nuevo usuario</h1>
+        <a href="usuarios.html" class="boton boton-secundario">&larr; Volver al listado</a>
+      </div>
+
+      <form class="formulario ancho" id="form-nuevo-usuario" novalidate>
+        <div id="mensaje-usuario" class="mensaje-global oculto"></div>
+
+        <div class="fila-dos-columnas">
+          <div class="campo-formulario">
+            <label for="usuario-run">RUN (sin puntos ni guion)</label>
+            <input type="text" id="usuario-run" maxlength="9" placeholder="19011022K">
+            <span class="mensaje-error" id="error-usuario-run"></span>
+          </div>
+          <div class="campo-formulario">
+            <label for="usuario-fecha-nacimiento">Fecha de nacimiento (opcional)</label>
+            <input type="date" id="usuario-fecha-nacimiento">
+          </div>
+        </div>
+
+        <div class="fila-dos-columnas">
+          <div class="campo-formulario">
+            <label for="usuario-nombre">Nombre</label>
+            <input type="text" id="usuario-nombre" maxlength="50">
+            <span class="mensaje-error" id="error-usuario-nombre"></span>
+          </div>
+          <div class="campo-formulario">
+            <label for="usuario-apellidos">Apellidos</label>
+            <input type="text" id="usuario-apellidos" maxlength="100">
+            <span class="mensaje-error" id="error-usuario-apellidos"></span>
+          </div>
+        </div>
+
+        <div class="fila-dos-columnas">
+          <div class="campo-formulario">
+            <label for="usuario-correo">Correo electrónico</label>
+            <input type="email" id="usuario-correo" maxlength="100" placeholder="ejemplo@duoc.cl">
+            <span class="mensaje-error" id="error-usuario-correo"></span>
+          </div>
+          <div class="campo-formulario">
+            <label for="usuario-tipo">Tipo de usuario</label>
+            <select id="usuario-tipo">
+              <option value="">Selecciona un tipo</option>
+            </select>
+            <span class="mensaje-error" id="error-usuario-tipo"></span>
+          </div>
+        </div>
+
+        <div class="fila-dos-columnas">
+          <div class="campo-formulario">
+            <label for="usuario-region">Región</label>
+            <select id="usuario-region">
+              <option value="">Selecciona una región</option>
+            </select>
+          </div>
+          <div class="campo-formulario">
+            <label for="usuario-comuna">Comuna</label>
+            <select id="usuario-comuna">
+              <option value="">Selecciona una comuna</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="usuario-direccion">Dirección</label>
+          <input type="text" id="usuario-direccion" maxlength="300">
+          <span class="mensaje-error" id="error-usuario-direccion"></span>
+        </div>
+
+        <button type="submit" class="boton boton-primario">Guardar usuario</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="../js/datos.js"></script>
+  <script src="../js/carrito.js"></script>
+  <script src="../js/validaciones.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

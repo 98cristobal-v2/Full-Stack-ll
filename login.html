@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TiendaOnline - Iniciar Sesión</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <nav class="barra-navegacion">
+      <a href="index.html" class="logo"><img src="img/logo.svg" alt="Logo Tienda Online"> TiendaOnline</a>
+      <ul class="menu-navegacion">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="login.html" class="activo">Ingresar</a></li>
+        <li><a href="registro.html">Registrarse</a></li>
+      </ul>
+      <div class="acciones-nav">
+        <a href="carrito.html" class="carrito-icono" title="Carrito de compras">🛒<span class="carrito-contador">0</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <form class="formulario" id="form-login" novalidate>
+      <div class="texto-centrado" style="margin-bottom:1rem;">
+        <img src="img/logo.svg" alt="Logo Tienda Online" style="margin:0 auto 0.5rem; width:120px; height:auto;">
+        <h1>Iniciar sesión</h1>
+      </div>
+
+      <div id="mensaje-login" class="mensaje-global oculto"></div>
+
+      <div class="campo-formulario">
+        <label for="login-correo">Correo electrónico</label>
+        <input type="email" id="login-correo" maxlength="100" placeholder="ejemplo@duoc.cl">
+        <span class="mensaje-error" id="error-login-correo"></span>
+        <span class="mensaje-ayuda">Solo se aceptan correos @duoc.cl, @profesor.duoc.cl o @gmail.com.</span>
+      </div>
+
+      <div class="campo-formulario">
+        <label for="login-clave">Contraseña</label>
+        <input type="password" id="login-clave" maxlength="10">
+        <span class="mensaje-error" id="error-login-clave"></span>
+        <span class="mensaje-ayuda">Entre 4 y 10 caracteres.</span>
+      </div>
+
+      <button type="submit" class="boton boton-primario" style="width:100%">Ingresar</button>
+      <p class="texto-centrado" style="margin-top:1rem;">¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+    </form>
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <div>
+        <h3>TiendaOnline</h3>
+        <p>Tu tienda de tecnología de confianza.</p>
+      </div>
+    </div>
+    <p class="texto-centrado" style="margin-top:1rem;">&copy; 2026 TiendaOnline - Duoc UC</p>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/validaciones.js"></script>
+</body>
+</html>

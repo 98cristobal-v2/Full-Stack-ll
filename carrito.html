@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TiendaOnline - Carrito de Compras</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <nav class="barra-navegacion">
+      <a href="index.html" class="logo"><img src="img/logo.svg" alt="Logo Tienda Online"> TiendaOnline</a>
+      <ul class="menu-navegacion">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="login.html">Ingresar</a></li>
+        <li><a href="registro.html">Registrarse</a></li>
+      </ul>
+      <div class="acciones-nav">
+        <a href="carrito.html" class="carrito-icono" title="Carrito de compras">🛒<span class="carrito-contador">0</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="seccion">
+      <h1 class="titulo-seccion">Tu carrito de compras</h1>
+
+      <div id="carrito-vacio" class="carrito-vacio oculto">
+        <p>Tu carrito está vacío.</p>
+        <a href="productos.html" class="boton boton-primario">Ver productos</a>
+      </div>
+
+      <table class="tabla-carrito">
+        <thead>
+          <tr>
+            <th>Imagen</th>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-tabla-carrito"></tbody>
+      </table>
+
+      <div class="resumen-carrito" id="resumen-carrito">
+        <p>Total: <span class="total" id="total-carrito">$0</span></p>
+        <button class="boton boton-secundario" id="btn-vaciar-carrito" style="width:100%; margin-bottom:0.75rem;">Vaciar carrito</button>
+        <button class="boton boton-primario" id="btn-finalizar-compra" style="width:100%;">Finalizar compra</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <div>
+        <h3>TiendaOnline</h3>
+        <p>Tu tienda de tecnología de confianza.</p>
+      </div>
+    </div>
+    <p class="texto-centrado" style="margin-top:1rem;">&copy; 2026 TiendaOnline - Duoc UC</p>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/carrito.js"></script>
+</body>
+</html>

@@ -58,15 +58,15 @@ tienda-online/
 ## 📋 Funcionalidades del Proyecto
 
 ### 🛍️ Vista Cliente (Tienda)
-- [ ] Navegación clara con menú accesible en todas las páginas.
-- [ ] Catálogo de productos con vista en detalle.
-- [ ] Formulario de registro con validación de RUN chileno y correos permitidos (@duoc.cl, @profesor.duoc.cl, @gmail.com).
-- [ ] Carrito de compras funcional con persistencia en localStorage.
-- [ ] Formulario de contacto interactivo.
+- [x] Navegación clara con menú accesible en todas las páginas.
+- [x] Catálogo de productos con vista en detalle.
+- [x] Formulario de registro con validación de RUN chileno y correos permitidos (@duoc.cl, @profesor.duoc.cl, @gmail.com).
+- [x] Carrito de compras funcional con persistencia en localStorage.
+- [x] Formulario de contacto interactivo.
 
 ### ⚙️ Vista Administrador (Panel)
-- [ ] Mantenedor de Productos (Agregar, Editar, Eliminar, Listar).
-- [ ] Mantenedor de Usuarios con roles asignados (Administrador, Vendedor, Cliente).
+- [x] Mantenedor de Productos (Agregar, Eliminar, Listar).
+- [x] Mantenedor de Usuarios con roles asignados (Administrador, Vendedor, Cliente).
 
 ---
 

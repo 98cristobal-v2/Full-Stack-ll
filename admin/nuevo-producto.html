@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración - Nuevo Producto</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <div class="diseno-admin">
+    <aside class="menu-lateral">
+      <h2>⚙️ Panel Admin</h2>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="productos.html" class="activo">Productos</a></li>
+        <li><a href="usuarios.html">Usuarios</a></li>
+        <li><a href="../index.html">Ver tienda</a></li>
+        <li><a href="../login.html">Cerrar sesión</a></li>
+      </ul>
+    </aside>
+    <main class="contenido-admin">
+      <div class="encabezado-admin">
+        <h1>Nuevo producto</h1>
+        <a href="productos.html" class="boton boton-secundario">&larr; Volver al listado</a>
+      </div>
+
+      <form class="formulario ancho" id="form-nuevo-producto" novalidate>
+        <div id="mensaje-producto" class="mensaje-global oculto"></div>
+
+        <div class="fila-dos-columnas">
+          <div class="campo-formulario">
+            <label for="producto-codigo">Código de producto</label>
+            <input type="text" id="producto-codigo" minlength="3">
+            <span class="mensaje-error" id="error-producto-codigo"></span>
+          </div>
+          <div class="campo-formulario">
+            <label for="producto-categoria">Categoría</label>
+            <select id="producto-categoria">
+              <option value="">Selecciona una categoría</option>
+            </select>
+            <span class="mensaje-error" id="error-producto-categoria"></span>
+          </div>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="producto-nombre">Nombre</label>
+          <input type="text" id="producto-nombre" maxlength="100">
+          <span class="mensaje-error" id="error-producto-nombre"></span>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="producto-descripcion">Descripción (opcional)</label>
+          <textarea id="producto-descripcion" rows="4" maxlength="500"></textarea>
+          <span class="mensaje-error" id="error-producto-descripcion"></span>
+        </div>
+
+        <div class="fila-dos-columnas">
+          <div class="campo-formulario">
+            <label for="producto-precio">Precio</label>
+            <input type="number" id="producto-precio" min="0" step="0.01">
+            <span class="mensaje-error" id="error-producto-precio"></span>
+            <span class="mensaje-ayuda">Mínimo 0 (producto FREE). Acepta decimales.</span>
+          </div>
+          <div class="campo-formulario">
+            <label for="producto-stock">Stock</label>
+            <input type="number" id="producto-stock" min="0" step="1">
+            <span class="mensaje-error" id="error-producto-stock"></span>
+          </div>
+        </div>
+
+        <div class="campo-formulario" style="max-width:250px;">
+          <label for="producto-stock-critico">Stock crítico (opcional)</label>
+          <input type="number" id="producto-stock-critico" min="0" step="1">
+          <span class="mensaje-error" id="error-producto-stock-critico"></span>
+          <span class="mensaje-ayuda">Se mostrará una alerta cuando el stock sea igual o inferior a este valor.</span>
+        </div>
+
+        <button type="submit" class="boton boton-primario">Guardar producto</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="../js/datos.js"></script>
+  <script src="../js/carrito.js"></script>
+  <script src="../js/validaciones.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TiendaOnline - Registro de Usuario</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <nav class="barra-navegacion">
+      <a href="index.html" class="logo"><img src="img/logo.svg" alt="Logo Tienda Online"> TiendaOnline</a>
+      <ul class="menu-navegacion">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="login.html">Ingresar</a></li>
+        <li><a href="registro.html" class="activo">Registrarse</a></li>
+      </ul>
+      <div class="acciones-nav">
+        <a href="carrito.html" class="carrito-icono" title="Carrito de compras">🛒<span class="carrito-contador">0</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <form class="formulario ancho" id="form-registro" novalidate>
+      <h1 class="texto-centrado">Registro de usuario</h1>
+      <div id="mensaje-registro" class="mensaje-global oculto"></div>
+
+      <div class="fila-dos-columnas">
+        <div class="campo-formulario">
+          <label for="registro-run">RUN (sin puntos ni guion)</label>
+          <input type="text" id="registro-run" maxlength="9" placeholder="19011022K">
+          <span class="mensaje-error" id="error-registro-run"></span>
+        </div>
+        <div class="campo-formulario">
+          <label for="registro-fecha-nacimiento">Fecha de nacimiento (opcional)</label>
+          <input type="date" id="registro-fecha-nacimiento">
+        </div>
+      </div>
+
+      <div class="fila-dos-columnas">
+        <div class="campo-formulario">
+          <label for="registro-nombre">Nombre</label>
+          <input type="text" id="registro-nombre" maxlength="50">
+          <span class="mensaje-error" id="error-registro-nombre"></span>
+        </div>
+        <div class="campo-formulario">
+          <label for="registro-apellidos">Apellidos</label>
+          <input type="text" id="registro-apellidos" maxlength="100">
+          <span class="mensaje-error" id="error-registro-apellidos"></span>
+        </div>
+      </div>
+
+      <div class="fila-dos-columnas">
+        <div class="campo-formulario">
+          <label for="registro-correo">Correo electrónico</label>
+          <input type="email" id="registro-correo" maxlength="100" placeholder="ejemplo@duoc.cl">
+          <span class="mensaje-error" id="error-registro-correo"></span>
+        </div>
+        <div class="campo-formulario">
+          <label for="registro-clave">Contraseña</label>
+          <input type="password" id="registro-clave" maxlength="10">
+          <span class="mensaje-error" id="error-registro-clave"></span>
+          <span class="mensaje-ayuda">Entre 4 y 10 caracteres.</span>
+        </div>
+      </div>
+
+      <div class="fila-dos-columnas">
+        <div class="campo-formulario">
+          <label for="registro-region">Región</label>
+          <select id="registro-region">
+            <option value="">Selecciona una región</option>
+          </select>
+        </div>
+        <div class="campo-formulario">
+          <label for="registro-comuna">Comuna</label>
+          <select id="registro-comuna">
+            <option value="">Selecciona una comuna</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="campo-formulario">
+        <label for="registro-direccion">Dirección</label>
+        <input type="text" id="registro-direccion" maxlength="300">
+        <span class="mensaje-error" id="error-registro-direccion"></span>
+      </div>
+
+      <button type="submit" class="boton boton-primario" style="width:100%">Registrarme</button>
+      <p class="texto-centrado" style="margin-top:1rem;">¿Ya tienes cuenta? <a href="login.html">Inicia sesión aquí</a></p>
+    </form>
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <div>
+        <h3>TiendaOnline</h3>
+        <p>Tu tienda de tecnología de confianza.</p>
+      </div>
+    </div>
+    <p class="texto-centrado" style="margin-top:1rem;">&copy; 2026 TiendaOnline - Duoc UC</p>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/validaciones.js"></script>
+</body>
+</html>

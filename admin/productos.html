@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración - Productos</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <div class="diseno-admin">
+    <aside class="menu-lateral">
+      <h2>⚙️ Panel Admin</h2>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="productos.html" class="activo">Productos</a></li>
+        <li><a href="usuarios.html">Usuarios</a></li>
+        <li><a href="../index.html">Ver tienda</a></li>
+        <li><a href="../login.html">Cerrar sesión</a></li>
+      </ul>
+    </aside>
+    <main class="contenido-admin">
+      <div class="encabezado-admin">
+        <h1>Listado de productos</h1>
+        <a href="nuevo-producto.html" class="boton boton-primario">+ Nuevo producto</a>
+      </div>
+      <table class="tabla-admin">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-tabla-productos-admin"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script src="../js/datos.js"></script>
+  <script src="../js/carrito.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
