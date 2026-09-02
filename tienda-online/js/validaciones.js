@@ -1,5 +1,17 @@
 // Lógica y validaciones globales para factory.io (Situación Evaluativa 1)
 
+// Función de escape para prevenir vulnerabilidades de XSS (Cross-Site Scripting)
+function escaparHTML(str) {
+    if (str === null || str === undefined) return '';
+    const s = typeof str === 'string' ? str : String(str);
+    return s
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     inicializarDatos();
     actualizarContadorCarrito();
@@ -169,16 +181,16 @@ function ejecutarInicio() {
         article.className = 'product-card';
         article.innerHTML = `
             <figure>
-                <img src="${p.imagen}" alt="${p.nombre}">
+                <img src="${escaparHTML(p.imagen)}" alt="${escaparHTML(p.nombre)}">
             </figure>
             <section class="card-content">
-                <h3>${p.nombre}</h3>
-                <p class="category">${p.categoria.toUpperCase()}</p>
-                <p class="description-short">${p.descripcion.substring(0, 60)}...</p>
-                <p class="price">$${p.precio.toLocaleString('es-CL')}</p>
+                <h3>${escaparHTML(p.nombre)}</h3>
+                <p class="category">${escaparHTML(p.categoria.toUpperCase())}</p>
+                <p class="description-short">${escaparHTML(p.descripcion.substring(0, 60))}...</p>
+                <p class="price">$${escaparHTML(p.precio.toLocaleString('es-CL'))}</p>
                 <section class="card-actions">
-                    <a href="detalle-producto.html?id=${p.id}" class="btn-secundario">Ver Detalle</a>
-                    <button class="btn-primario" onclick="agregarProductoAlCarrito(${p.id})">Añadir al Carrito</button>
+                    <a href="detalle-producto.html?id=${escaparHTML(p.id)}" class="btn-secundario">Ver Detalle</a>
+                    <button class="btn-primario" onclick="agregarProductoAlCarrito(${escaparHTML(p.id)})">Añadir al Carrito</button>
                 </section>
             </section>
         `;
@@ -227,16 +239,16 @@ function ejecutarCatalogo() {
             article.className = 'product-card';
             article.innerHTML = `
                 <figure>
-                    <img src="${p.imagen}" alt="${p.nombre}">
+                    <img src="${escaparHTML(p.imagen)}" alt="${escaparHTML(p.nombre)}">
                 </figure>
                 <section class="card-content">
-                    <h3>${p.nombre}</h3>
-                    <p class="category">${p.categoria.toUpperCase()}</p>
-                    <p class="description-short">${p.descripcion.substring(0, 60)}...</p>
-                    <p class="price">$${p.precio.toLocaleString('es-CL')}</p>
+                    <h3>${escaparHTML(p.nombre)}</h3>
+                    <p class="category">${escaparHTML(p.categoria.toUpperCase())}</p>
+                    <p class="description-short">${escaparHTML(p.descripcion.substring(0, 60))}...</p>
+                    <p class="price">$${escaparHTML(p.precio.toLocaleString('es-CL'))}</p>
                     <section class="card-actions">
-                        <a href="detalle-producto.html?id=${p.id}" class="btn-secundario">Ver Detalle</a>
-                        <button class="btn-primario" onclick="agregarProductoAlCarrito(${p.id})">Añadir al Carrito</button>
+                        <a href="detalle-producto.html?id=${escaparHTML(p.id)}" class="btn-secundario">Ver Detalle</a>
+                        <button class="btn-primario" onclick="agregarProductoAlCarrito(${escaparHTML(p.id)})">Añadir al Carrito</button>
                     </section>
                 </section>
             `;
@@ -306,18 +318,18 @@ function ejecutarDetalleProducto() {
 
     infoContainer.innerHTML = `
         <figure class="detalle-imagen">
-            <img src="${p.imagen}" alt="${p.nombre}">
+            <img src="${escaparHTML(p.imagen)}" alt="${escaparHTML(p.nombre)}">
         </figure>
         <section class="detalle-info">
-            <h1>${p.nombre}</h1>
-            <p class="categoria-etiqueta">${p.categoria.toUpperCase()}</p>
-            <p class="precio-detalle">$${p.precio.toLocaleString('es-CL')}</p>
-            <p class="estado-stock">Stock disponible: <strong>${p.stock} unidades</strong></p>
-            <p class="descripcion-detalle">${p.descripcion}</p>
+            <h1>${escaparHTML(p.nombre)}</h1>
+            <p class="categoria-etiqueta">${escaparHTML(p.categoria.toUpperCase())}</p>
+            <p class="precio-detalle">$${escaparHTML(p.precio.toLocaleString('es-CL'))}</p>
+            <p class="estado-stock">Stock disponible: <strong>${escaparHTML(p.stock)} unidades</strong></p>
+            <p class="descripcion-detalle">${escaparHTML(p.descripcion)}</p>
             
             <form id="add-to-cart-form" class="formulario-cantidad">
                 <label for="cantidad-item">Cantidad:</label>
-                <input type="number" id="cantidad-item" min="1" max="${p.stock}" value="1" ${p.stock === 0 ? 'disabled' : ''}>
+                <input type="number" id="cantidad-item" min="1" max="${escaparHTML(p.stock)}" value="1" ${p.stock === 0 ? 'disabled' : ''}>
                 <button type="submit" class="btn-primario btn-grande" ${p.stock === 0 ? 'disabled' : ''}>
                     ${p.stock === 0 ? 'Sin Stock' : 'Añadir al Carrito'}
                 </button>
@@ -549,16 +561,16 @@ function ejecutarCarrito() {
             const tr = document.createElement('tr');
             tr.innerHTML = `
                 <td class="cart-col-prod">
-                    <img src="${item.imagen}" alt="${item.nombre}" class="cart-img-preview">
-                    <span>${item.nombre}</span>
+                    <img src="${escaparHTML(item.imagen)}" alt="${escaparHTML(item.nombre)}" class="cart-img-preview">
+                    <span>${escaparHTML(item.nombre)}</span>
                 </td>
-                <td class="cart-col-price">$${item.precio.toLocaleString('es-CL')}</td>
+                <td class="cart-col-price">$${escaparHTML(item.precio.toLocaleString('es-CL'))}</td>
                 <td class="cart-col-qty">
-                    <input type="number" min="1" max="${item.stockMax}" value="${item.cantidad}" onchange="cambiarCantidadItem(${item.id}, this.value)" class="cart-qty-input">
+                    <input type="number" min="1" max="${escaparHTML(item.stockMax)}" value="${escaparHTML(item.cantidad)}" onchange="cambiarCantidadItem(${escaparHTML(item.id)}, this.value)" class="cart-qty-input">
                 </td>
-                <td class="cart-col-sub">$${subtotal.toLocaleString('es-CL')}</td>
+                <td class="cart-col-sub">$${escaparHTML(subtotal.toLocaleString('es-CL'))}</td>
                 <td class="cart-col-actions">
-                    <button class="btn-eliminar" onclick="eliminarItemDelCarrito(${item.id})">Eliminar</button>
+                    <button class="btn-eliminar" onclick="eliminarItemDelCarrito(${escaparHTML(item.id)})">Eliminar</button>
                 </td>
             `;
             itemsContainer.appendChild(tr);
@@ -676,15 +688,15 @@ function ejecutarAdminProductos() {
         productos.forEach(p => {
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td>${p.id}</td>
-                <td class="col-imagen-admin"><img src="${p.imagen}" alt="${p.nombre}" class="admin-img-preview"></td>
-                <td><strong>${p.nombre}</strong></td>
-                <td>${p.categoria.toUpperCase()}</td>
-                <td>$${p.precio.toLocaleString('es-CL')}</td>
-                <td>${p.stock} u.</td>
+                <td>${escaparHTML(p.id)}</td>
+                <td class="col-imagen-admin"><img src="${escaparHTML(p.imagen)}" alt="${escaparHTML(p.nombre)}" class="admin-img-preview"></td>
+                <td><strong>${escaparHTML(p.nombre)}</strong></td>
+                <td>${escaparHTML(p.categoria.toUpperCase())}</td>
+                <td>$${escaparHTML(p.precio.toLocaleString('es-CL'))}</td>
+                <td>${escaparHTML(p.stock)} u.</td>
                 <td class="col-acciones-admin">
-                    <a href="nuevo-producto.html?id=${p.id}" class="btn-editar">Editar</a>
-                    <button class="btn-eliminar" onclick="eliminarProductoAdmin(${p.id})">Eliminar</button>
+                    <a href="nuevo-producto.html?id=${escaparHTML(p.id)}" class="btn-editar">Editar</a>
+                    <button class="btn-eliminar" onclick="eliminarProductoAdmin(${escaparHTML(p.id)})">Eliminar</button>
                 </td>
             `;
             listado.appendChild(tr);
@@ -787,13 +799,13 @@ function ejecutarAdminUsuarios() {
         usuarios.forEach(u => {
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td>${u.run}</td>
-                <td><strong>${u.nombre}</strong></td>
-                <td>${u.email}</td>
-                <td><span class="badge-rol rol-${u.rol.toLowerCase()}">${u.rol}</span></td>
+                <td>${escaparHTML(u.run)}</td>
+                <td><strong>${escaparHTML(u.nombre)}</strong></td>
+                <td>${escaparHTML(u.email)}</td>
+                <td><span class="badge-rol rol-${escaparHTML(u.rol.toLowerCase())}">${escaparHTML(u.rol)}</span></td>
                 <td class="col-acciones-admin">
-                    <a href="nuevo-usuario.html?run=${u.run}" class="btn-editar">Editar</a>
-                    <button class="btn-eliminar" onclick="eliminarUsuarioAdmin('${u.run}')" ${u.email === 'juan.perez@duoc.cl' ? 'disabled' : ''}>Eliminar</button>
+                    <a href="nuevo-usuario.html?run=${escaparHTML(u.run)}" class="btn-editar">Editar</a>
+                    <button class="btn-eliminar" onclick="eliminarUsuarioAdmin('${escaparHTML(u.run)}')" ${u.email === 'juan.perez@duoc.cl' ? 'disabled' : ''}>Eliminar</button>
                 </td>
             `;
             listado.appendChild(tr);
