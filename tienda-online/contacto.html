@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | factory.io</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1><a href="index.html">factory<span>.io</span></a></h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="blogs.html">Blog</a></li>
+                <li><a href="contacto.html" class="active">Contacto</a></li>
+                <li><a href="carrito.html">Carrito <span id="cart-badge">0</span></a></li>
+                <li><a href="login.html" class="btn-secundario" style="padding: 0.4rem 0.8rem; border-radius: 4px;">Ingresar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="form-container">
+            <h2>Formulario de Contacto</h2>
+            
+            <form id="form-contacto" class="auth-form">
+                <section class="form-field">
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" required placeholder="Ej: Ricardo Oñate">
+                </section>
+
+                <section class="form-field">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" required placeholder="ejemplo@correo.com">
+                </section>
+
+                <section class="form-field">
+                    <label for="asunto">Asunto</label>
+                    <select id="asunto" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="Soporte Técnico">Soporte Técnico</option>
+                        <option value="Consulta de Ventas">Consulta de Ventas</option>
+                        <option value="Garantías y Cambios">Garantías y Cambios</option>
+                        <option value="Trabaja con Nosotros">Trabaja con Nosotros</option>
+                    </select>
+                </section>
+
+                <section class="form-field">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" rows="5" required placeholder="Escribe tu mensaje detalladamente aquí (mínimo 10 caracteres)..."></textarea>
+                </section>
+
+                <button type="submit" class="btn-primario">Enviar Mensaje</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <section class="footer-grid">
+            <article class="footer-col">
+                <h4>factory.io</h4>
+                <p style="color: var(--color-texto-mutado); font-size: 0.9rem; margin-top: 1rem;">Tienda líder en hardware y periféricos de alto rendimiento para entusiastas del gaming y profesionales.</p>
+            </article>
+            <article class="footer-col">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="blogs.html">Blog</a></li>
+                </ul>
+            </article>
+            <article class="footer-col">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="login.html">Mi Cuenta</a></li>
+                    <li><a href="admin/index.html">Panel de Administración</a></li>
+                </ul>
+            </article>
+        </section>
+        <p class="footer-bottom">&copy; 2026 factory.io. Todos los derechos reservados. Situación Evaluativa 1 - Duoc UC.</p>
+    </footer>
+
+    <script src="js/validaciones.js"></script>
+</body>
+</html>

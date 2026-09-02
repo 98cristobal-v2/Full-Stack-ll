@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios | factory.io</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1><a href="../index.html">factory<span>.io</span> Admin</a></h1>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Ver Tienda</a></li>
+                <li><a href="../carrito.html">Carrito <span id="cart-badge">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="admin-layout">
+            <!-- Barra de Navegación Lateral -->
+            <nav class="admin-sidebar">
+                <h3>Menú Admin</h3>
+                <ul>
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="usuarios.html" class="active">Usuarios</a></li>
+                    <li><a href="#" id="btn-logout" class="btn-logout">Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+
+            <!-- Contenido Principal -->
+            <section class="admin-content">
+                <section class="admin-header-actions">
+                    <h2>Gestión de Usuarios</h2>
+                    <a href="nuevo-usuario.html" class="btn-primario" style="font-size: 0.9rem; padding: 0.5rem 1rem;">+ Nuevo Usuario</a>
+                </section>
+                
+                <p class="admin-welcome">Lista completa de usuarios registrados en factory.io, incluyendo administradores, vendedores y clientes.</p>
+
+                <!-- Tabla de Usuarios -->
+                <section style="overflow-x: auto; width: 100%;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>RUN</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Rol</th>
+                                <th style="text-align: right;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-usuarios-lista">
+                            <!-- Carga dinámica vía JS -->
+                        </tbody>
+                    </table>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        <p class="footer-bottom">&copy; 2026 factory.io. Todos los derechos reservados. Panel de Administración - Duoc UC.</p>
+    </footer>
+
+    <script src="../js/validaciones.js"></script>
+</body>
+</html>

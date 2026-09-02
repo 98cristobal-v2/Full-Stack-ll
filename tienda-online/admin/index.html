@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración | factory.io</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1><a href="../index.html">factory<span>.io</span> Admin</a></h1>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Ver Tienda</a></li>
+                <li><a href="../carrito.html">Carrito <span id="cart-badge">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="admin-layout">
+            <!-- Barra de Navegación Lateral de Administración -->
+            <nav class="admin-sidebar">
+                <h3>Menú Admin</h3>
+                <ul>
+                    <li><a href="index.html" class="active">Dashboard</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="usuarios.html">Usuarios</a></li>
+                    <li><a href="#" id="btn-logout" class="btn-logout">Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+
+            <!-- Contenido Principal Dashboard -->
+            <section class="admin-content">
+                <h2 id="saludo-admin">Hola, Administrador</h2>
+                <p class="admin-welcome">Bienvenido al Panel de Administración de factory.io. Desde aquí podrás gestionar el inventario de hardware y los usuarios registrados.</p>
+
+                <!-- Tarjetas de Estadísticas -->
+                <section class="admin-stats">
+                    <article class="stat-card">
+                        <span class="stat-title">Productos Registrados</span>
+                        <span id="stat-total-productos" class="stat-value">0</span>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-title">Usuarios en Sistema</span>
+                        <span id="stat-total-usuarios" class="stat-value">0</span>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-title">Unidades en Stock</span>
+                        <span id="stat-total-stock" class="stat-value">0</span>
+                    </article>
+                </section>
+
+                <section style="background-color: var(--color-superficie); border: 1px solid var(--color-borde); border-radius: 8px; padding: 2rem;">
+                    <h3 style="margin-bottom: 1rem; color: var(--color-primario);">Acciones Rápidas</h3>
+                    <p style="color: var(--color-texto-mutado); margin-bottom: 1.5rem;">Utiliza los accesos directos para agregar nuevo inventario o nuevos colaboradores al panel.</p>
+                    <section style="display: flex; gap: 1rem;">
+                        <a href="nuevo-producto.html" class="btn-primario">Agregar Nuevo Producto</a>
+                        <a href="nuevo-usuario.html" class="btn-secundario">Agregar Nuevo Usuario</a>
+                    </section>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        <p class="footer-bottom">&copy; 2026 factory.io. Todos los derechos reservados. Panel de Administración - Duoc UC.</p>
+    </footer>
+
+    <script src="../js/validaciones.js"></script>
+</body>
+</html>

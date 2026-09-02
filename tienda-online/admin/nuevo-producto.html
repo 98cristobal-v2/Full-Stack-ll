@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Producto | factory.io</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1><a href="../index.html">factory<span>.io</span> Admin</a></h1>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Ver Tienda</a></li>
+                <li><a href="../carrito.html">Carrito <span id="cart-badge">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="admin-layout">
+            <!-- Barra de Navegación Lateral -->
+            <nav class="admin-sidebar">
+                <h3>Menú Admin</h3>
+                <ul>
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="productos.html" class="active">Productos</a></li>
+                    <li><a href="usuarios.html">Usuarios</a></li>
+                    <li><a href="#" id="btn-logout" class="btn-logout">Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+
+            <!-- Contenido Principal -->
+            <section class="admin-content">
+                <section class="form-container wide" style="margin: 0 auto; box-shadow: none; border-color: var(--color-borde);">
+                    <h2 id="titulo-formulario-producto">Agregar Nuevo Producto</h2>
+                    
+                    <form id="form-admin-producto" class="auth-form">
+                        <section class="form-field">
+                            <label for="nombre-prod">Nombre del Producto</label>
+                            <input type="text" id="nombre-prod" required placeholder="Ej: Mouse Razer Pro">
+                        </section>
+
+                        <section class="form-field">
+                            <label for="categoria-prod">Categoría</label>
+                            <select id="categoria-prod" required>
+                                <option value="">Seleccione una categoría</option>
+                                <option value="mouses">Mouses</option>
+                                <option value="teclados">Teclados Mecánicos</option>
+                                <option value="pantallas">Pantallas</option>
+                                <option value="audifonos">Audífonos</option>
+                            </select>
+                        </section>
+
+                        <section class="form-field">
+                            <label for="precio-prod">Precio (CLP)</label>
+                            <input type="number" id="precio-prod" required min="0" placeholder="Ej: 45000">
+                        </section>
+
+                        <section class="form-field">
+                            <label for="stock-prod">Stock Disponible</label>
+                            <input type="number" id="stock-prod" required min="0" placeholder="Ej: 10">
+                        </section>
+
+                        <section class="form-field">
+                            <label for="imagen-prod">URL de la Imagen</label>
+                            <input type="text" id="imagen-prod" required placeholder="Ej: https://images.unsplash.com/... o /img/teclado.jpg">
+                        </section>
+
+                        <section class="form-field">
+                            <label for="descripcion-prod">Descripción</label>
+                            <textarea id="descripcion-prod" rows="4" required minlength="10" placeholder="Escribe las características detalladas del producto (mínimo 10 caracteres)..."></textarea>
+                        </section>
+
+                        <button type="submit" class="btn-primario" style="margin-top: 1rem;">Guardar Producto</button>
+                    </form>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        <p class="footer-bottom">&copy; 2026 factory.io. Todos los derechos reservados. Panel de Administración - Duoc UC.</p>
+    </footer>
+
+    <script src="../js/validaciones.js"></script>
+</body>
+</html>
