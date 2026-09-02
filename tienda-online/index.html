@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>factory.io | Tienda de Hardware y Periféricos</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1><a href="index.html">factory<span>.io</span></a></h1>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="blogs.html">Blog</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="carrito.html">Carrito <span id="cart-badge">0</span></a></li>
+                <li><a href="login.html" class="btn-secundario" style="padding: 0.4rem 0.8rem; border-radius: 4px;">Ingresar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Sección de Héroe/Banner -->
+        <section class="hero">
+            <h2>El Poder del Hardware en tus <span>Manos</span></h2>
+            <p>Descubre mouses de alta precisión, teclados mecánicos personalizados, pantallas de alta definición y audífonos con sonido envolvente profesional.</p>
+            <a href="productos.html" class="btn-primario btn-grande">Explorar Catálogo</a>
+        </section>
+
+        <!-- Categorías Destacadas -->
+        <section class="categories">
+            <h2>Categorías Destacadas</h2>
+            <section class="categories-grid">
+                <article class="category-card">
+                    <span class="icon">🖱️</span>
+                    <h3>Mouses</h3>
+                    <p>Ópticos, ergonómicos e inalámbricos de ultra baja latencia.</p>
+                    <a href="productos.html?categoria=mouses" class="btn-secundario">Ver Mouses</a>
+                </article>
+                <article class="category-card">
+                    <span class="icon">⌨️</span>
+                    <h3>Teclados</h3>
+                    <p>Mecánicos, TKL, RGB con switches de alta respuesta.</p>
+                    <a href="productos.html?categoria=teclados" class="btn-secundario">Ver Teclados</a>
+                </article>
+                <article class="category-card">
+                    <span class="icon">🖥️</span>
+                    <h3>Pantallas</h3>
+                    <p>Monitores curvos de alta frecuencia de refresco y 1ms.</p>
+                    <a href="productos.html?categoria=pantallas" class="btn-secundario">Ver Pantallas</a>
+                </article>
+                <article class="category-card">
+                    <span class="icon">🎧</span>
+                    <h3>Audífonos</h3>
+                    <p>Sonido envolvente 7.1 y cancelación de ruido activa.</p>
+                    <a href="productos.html?categoria=audifonos" class="btn-secundario">Ver Audífonos</a>
+                </article>
+            </section>
+        </section>
+
+        <!-- Productos Destacados -->
+        <section class="featured-products">
+            <h2>Productos Destacados</h2>
+            <section id="featured-products-grid" class="products-grid">
+                <!-- Se carga dinámicamente con JS de validaciones.js -->
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        <section class="footer-grid">
+            <article class="footer-col">
+                <h4>factory.io</h4>
+                <p style="color: var(--color-texto-mutado); font-size: 0.9rem; margin-top: 1rem;">Tienda líder en hardware y periféricos de alto rendimiento para entusiastas del gaming y profesionales.</p>
+            </article>
+            <article class="footer-col">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="blogs.html">Blog</a></li>
+                </ul>
+            </article>
+            <article class="footer-col">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="login.html">Mi Cuenta</a></li>
+                    <li><a href="admin/index.html">Panel de Administración</a></li>
+                </ul>
+            </article>
+        </section>
+        <p class="footer-bottom">&copy; 2026 factory.io. Todos los derechos reservados. Situación Evaluativa 1 - Duoc UC.</p>
+    </footer>
+
+    <script src="js/validaciones.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Usuario | factory.io</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1><a href="../index.html">factory<span>.io</span> Admin</a></h1>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Ver Tienda</a></li>
+                <li><a href="../carrito.html">Carrito <span id="cart-badge">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="admin-layout">
+            <!-- Barra de Navegación Lateral -->
+            <nav class="admin-sidebar">
+                <h3>Menú Admin</h3>
+                <ul>
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="usuarios.html" class="active">Usuarios</a></li>
+                    <li><a href="#" id="btn-logout" class="btn-logout">Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+
+            <!-- Contenido Principal -->
+            <section class="admin-content">
+                <section class="form-container wide" style="margin: 0 auto; box-shadow: none; border-color: var(--color-borde);">
+                    <h2 id="titulo-formulario-usuario">Agregar Nuevo Usuario</h2>
+                    
+                    <form id="form-admin-usuario" class="auth-form">
+                        <section class="form-field">
+                            <label for="run-user">RUN Chileno</label>
+                            <input type="text" id="run-user" required placeholder="Ej: 12.345.678-5">
+                            <span style="font-size: 0.8rem; color: var(--color-texto-mutado);">Debe ser un RUN chileno real y válido.</span>
+                        </section>
+
+                        <section class="form-field">
+                            <label for="nombre-user">Nombre Completo</label>
+                            <input type="text" id="nombre-user" required placeholder="Ej: Cristóbal Oñate">
+                        </section>
+
+                        <section class="form-field">
+                            <label for="email-user">Correo Electrónico</label>
+                            <input type="email" id="email-user" required placeholder="ejemplo@duoc.cl / @gmail.com">
+                            <span style="font-size: 0.8rem; color: var(--color-texto-mutado);">Dominios permitidos: @duoc.cl, @profesor.duoc.cl, @gmail.com</span>
+                        </section>
+
+                        <section class="form-field">
+                            <label for="rol-user">Rol / Perfil</label>
+                            <select id="rol-user" required>
+                                <option value="">Seleccione un rol</option>
+                                <option value="Administrador">Administrador</option>
+                                <option value="Vendedor">Vendedor</option>
+                                <option value="Cliente">Cliente</option>
+                            </select>
+                        </section>
+
+                        <section class="form-field">
+                            <label for="contrasena-user">Contraseña</label>
+                            <input type="password" id="contrasena-user" required minlength="6" placeholder="Mínimo 6 caracteres">
+                        </section>
+
+                        <button type="submit" class="btn-primario" style="margin-top: 1rem;">Guardar Usuario</button>
+                    </form>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        <p class="footer-bottom">&copy; 2026 factory.io. Todos los derechos reservados. Panel de Administración - Duoc UC.</p>
+    </footer>
+
+    <script src="../js/validaciones.js"></script>
+</body>
+</html>

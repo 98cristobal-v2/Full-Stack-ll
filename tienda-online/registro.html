@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Cuenta | factory.io</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1><a href="index.html">factory<span>.io</span></a></h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="blogs.html">Blog</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="carrito.html">Carrito <span id="cart-badge">0</span></a></li>
+                <li><a href="login.html" class="btn-secundario" style="padding: 0.4rem 0.8rem; border-radius: 4px;">Ingresar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="form-container wide">
+            <h2>Crear Cuenta</h2>
+
+            <!-- Alerta para Errores de Validación -->
+            <section id="registro-errores" class="error-box">
+                <!-- Se rellena vía JS -->
+            </section>
+            
+            <form id="form-registro" class="auth-form">
+                <section class="form-field">
+                    <label for="run">RUN Chileno</label>
+                    <input type="text" id="run" required placeholder="12.345.678-5">
+                    <span style="font-size: 0.8rem; color: var(--color-texto-mutado);">Debe ser un RUN chileno real y válido.</span>
+                </section>
+
+                <section class="form-field">
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" required placeholder="Juan Pérez">
+                </section>
+
+                <section class="form-field">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" required placeholder="ejemplo@duoc.cl, @profesor.duoc.cl o @gmail.com">
+                    <span style="font-size: 0.8rem; color: var(--color-texto-mutado);">Dominios permitidos: @duoc.cl, @profesor.duoc.cl, @gmail.com</span>
+                </section>
+
+                <section class="form-field">
+                    <label for="contrasena">Contraseña</label>
+                    <input type="password" id="contrasena" required placeholder="Mínimo 6 caracteres">
+                </section>
+
+                <section class="form-field">
+                    <label for="contrasena-confirm">Confirmar Contraseña</label>
+                    <input type="password" id="contrasena-confirm" required placeholder="Repite tu contraseña">
+                </section>
+
+                <section class="checkbox-field">
+                    <input type="checkbox" id="terminos" required>
+                    <label for="terminos" style="display: inline; margin: 0; font-size: 0.9rem;">Acepto los Términos y Condiciones de factory.io</label>
+                </section>
+
+                <button type="submit" class="btn-primario">Registrarse</button>
+            </form>
+
+            <p class="form-footer">
+                ¿Ya tienes una cuenta? <a href="login.html">Inicia sesión aquí</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <section class="footer-grid">
+            <article class="footer-col">
+                <h4>factory.io</h4>
+                <p style="color: var(--color-texto-mutado); font-size: 0.9rem; margin-top: 1rem;">Tienda líder en hardware y periféricos de alto rendimiento para entusiastas del gaming y profesionales.</p>
+            </article>
+            <article class="footer-col">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="blogs.html">Blog</a></li>
+                </ul>
+            </article>
+            <article class="footer-col">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="login.html">Mi Cuenta</a></li>
+                    <li><a href="admin/index.html">Panel de Administración</a></li>
+                </ul>
+            </article>
+        </section>
+        <p class="footer-bottom">&copy; 2026 factory.io. Todos los derechos reservados. Situación Evaluativa 1 - Duoc UC.</p>
+    </footer>
+
+    <script src="js/validaciones.js"></script>
+</body>
+</html>
