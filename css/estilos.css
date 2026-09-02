@@ -1,0 +1,373 @@
+/* ==========================================================================
+   Tienda Online - Hoja de estilos globales
+   ========================================================================== */
+
+:root {
+  --color-primario: #1f6f54;
+  --color-secundario: #ffb703;
+  --color-oscuro: #1c1c1c;
+  --color-claro: #f7f7f5;
+  --color-borde: #e0e0e0;
+  --color-error: #d0342c;
+  --color-exito: #2e7d32;
+  --fuente-base: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-base);
+  color: var(--color-oscuro);
+  background-color: var(--color-claro);
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- Encabezado y navegación ---------- */
+.encabezado {
+  background-color: var(--color-primario);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.barra-navegacion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.8rem 1.5rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.menu-principal {
+  list-style: none;
+  display: flex;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.menu-principal a {
+  color: #fff;
+  padding: 0.4rem 0.2rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.menu-principal a:hover,
+.menu-principal a.activo {
+  border-color: var(--color-secundario);
+}
+
+.acciones-usuario {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.acciones-usuario a {
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.boton {
+  display: inline-block;
+  background-color: var(--color-secundario);
+  color: var(--color-oscuro);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.boton:hover {
+  opacity: 0.9;
+}
+
+.boton-secundario {
+  background-color: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+}
+
+/* ---------- Contenedores generales ---------- */
+.contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.seccion {
+  padding: 2rem 0;
+}
+
+.titulo-seccion {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--color-primario);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--color-primario), #124233);
+  color: #fff;
+  text-align: center;
+  padding: 4rem 1.5rem;
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Grillas de productos ---------- */
+.grilla-productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.tarjeta-producto {
+  background: #fff;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta-producto img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background-color: #ddd;
+}
+
+.tarjeta-producto .info {
+  padding: 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta-producto .precio {
+  font-weight: bold;
+  color: var(--color-primario);
+  margin: 0.4rem 0;
+}
+
+/* ---------- Formularios ---------- */
+.formulario {
+  max-width: 500px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-borde);
+}
+
+.grupo-campo {
+  margin-bottom: 1.1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.grupo-campo label {
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.grupo-campo input,
+.grupo-campo select,
+.grupo-campo textarea {
+  padding: 0.6rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.mensaje-error {
+  color: var(--color-error);
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+  min-height: 1rem;
+}
+
+.mensaje-exito {
+  color: var(--color-exito);
+  font-weight: bold;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.campo-invalido {
+  border-color: var(--color-error) !important;
+}
+
+/* ---------- Tablas (Admin) ---------- */
+.tabla-admin {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.tabla-admin th,
+.tabla-admin td {
+  border: 1px solid var(--color-borde);
+  padding: 0.7rem;
+  text-align: left;
+}
+
+.tabla-admin th {
+  background-color: var(--color-primario);
+  color: #fff;
+}
+
+/* ---------- Layout Admin ---------- */
+.admin-cuerpo {
+  display: flex;
+  min-height: calc(100vh - 64px);
+}
+
+.admin-barra-lateral {
+  width: 220px;
+  background-color: var(--color-oscuro);
+  color: #fff;
+  padding: 1.5rem 1rem;
+}
+
+.admin-barra-lateral ul {
+  list-style: none;
+  padding: 0;
+}
+
+.admin-barra-lateral a {
+  color: #fff;
+  display: block;
+  padding: 0.6rem 0.4rem;
+}
+
+.admin-barra-lateral a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.admin-contenido {
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.tarjetas-resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.tarjeta-resumen {
+  background: #fff;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  padding: 1.2rem;
+  text-align: center;
+}
+
+.tarjeta-resumen .numero {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--color-primario);
+}
+
+/* ---------- Carrito ---------- */
+.tabla-carrito {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-carrito th,
+.tabla-carrito td {
+  border-bottom: 1px solid var(--color-borde);
+  padding: 0.8rem;
+  text-align: left;
+}
+
+.resumen-carrito {
+  max-width: 350px;
+  margin-left: auto;
+  background: #fff;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  padding: 1.2rem;
+}
+
+/* ---------- Pie de página ---------- */
+.pie-pagina {
+  background-color: var(--color-oscuro);
+  color: #ccc;
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 3rem;
+}
+
+/* ---------- Utilidades ---------- */
+.texto-centrado {
+  text-align: center;
+}
+
+.tarjeta {
+  background: #fff;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  padding: 1.5rem;
+}
+
+.grilla-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 768px) {
+  .barra-navegacion {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .grilla-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-cuerpo {
+    flex-direction: column;
+  }
+
+  .admin-barra-lateral {
+    width: 100%;
+  }
+}

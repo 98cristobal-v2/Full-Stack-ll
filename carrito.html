@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrito | TiendaOnline</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <header class="encabezado">
+    <nav class="barra-navegacion">
+      <a href="index.html" class="logo">🛒 TiendaOnline</a>
+      <ul class="menu-principal">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="blogs.html">Blog</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+      <div class="acciones-usuario">
+        <a href="carrito.html">🛍️ Carrito</a>
+        <a href="login.html">Ingresar</a>
+        <a href="registro.html" class="boton">Registrarse</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="seccion contenedor">
+    <h1 class="titulo-seccion">Carrito de compras</h1>
+    <table class="tabla-carrito">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Precio</th>
+          <th>Cantidad</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Audífonos inalámbricos</td>
+          <td>$19.990</td>
+          <td>1</td>
+          <td>$19.990</td>
+        </tr>
+        <tr>
+          <td>Mochila urbana</td>
+          <td>$24.990</td>
+          <td>2</td>
+          <td>$49.980</td>
+        </tr>
+      </tbody>
+    </table>
+    <br />
+    <div class="resumen-carrito">
+      <h2>Resumen</h2>
+      <p>Subtotal: $69.970</p>
+      <p>Envío: $3.000</p>
+      <p><strong>Total: $72.970</strong></p>
+      <button type="button" class="boton">Ir a pagar</button>
+    </div>
+  </section>
+
+  <footer class="pie-pagina">
+    <p>&copy; 2026 TiendaOnline - Proyecto Full-Stack II - Duoc UC</p>
+    <p><a href="nosotros.html">Sobre nosotros</a> | <a href="contacto.html">Contacto</a></p>
+  </footer>
+
+  <script src="js/validaciones.js"></script>
+</body>
+</html>

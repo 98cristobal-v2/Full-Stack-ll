@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productos | Admin TiendaOnline</title>
+  <link rel="stylesheet" href="../css/estilos.css" />
+</head>
+<body>
+  <header class="encabezado">
+    <nav class="barra-navegacion">
+      <a href="index.html" class="logo">🛠️ Panel Admin</a>
+      <div class="acciones-usuario">
+        <a href="../index.html">Ver tienda</a>
+        <a href="../login.html">Cerrar sesión</a>
+      </div>
+    </nav>
+  </header>
+  <div class="admin-cuerpo">
+    <aside class="admin-barra-lateral">
+      <ul>
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="productos.html" class="activo">Productos</a></li>
+      <li><a href="usuarios.html">Usuarios</a></li>
+      </ul>
+    </aside>
+    <main class="admin-contenido">
+      <h1>Gestión de productos</h1>
+      <p><a href="nuevo-producto.html" class="boton">+ Agregar producto</a></p>
+      <table class="tabla-admin">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Audífonos inalámbricos</td>
+            <td>Tecnología</td>
+            <td>$19.990</td>
+            <td>35</td>
+            <td><a href="nuevo-producto.html">Editar</a> | <a href="#">Eliminar</a></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Mochila urbana</td>
+            <td>Accesorios</td>
+            <td>$24.990</td>
+            <td>20</td>
+            <td><a href="nuevo-producto.html">Editar</a> | <a href="#">Eliminar</a></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Smartwatch deportivo</td>
+            <td>Tecnología</td>
+            <td>$39.990</td>
+            <td>12</td>
+            <td><a href="nuevo-producto.html">Editar</a> | <a href="#">Eliminar</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </main>
+  </div>
+  <footer class="pie-pagina">
+    <p>&copy; 2026 TiendaOnline - Panel de Administración</p>
+  </footer>
+  <script src="../js/validaciones.js"></script>
+</body>
+</html>

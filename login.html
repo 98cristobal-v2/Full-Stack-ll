@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar sesión | TiendaOnline</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <header class="encabezado">
+    <nav class="barra-navegacion">
+      <a href="index.html" class="logo">🛒 TiendaOnline</a>
+      <ul class="menu-principal">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="blogs.html">Blog</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+      <div class="acciones-usuario">
+        <a href="carrito.html">🛍️ Carrito</a>
+        <a href="login.html">Ingresar</a>
+        <a href="registro.html" class="boton">Registrarse</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="seccion">
+    <h1 class="titulo-seccion">Iniciar sesión</h1>
+    <form id="formulario-login" class="formulario" novalidate>
+      <div class="grupo-campo">
+        <label for="login-email">Correo electrónico</label>
+        <input type="email" id="login-email" name="login-email" placeholder="ejemplo@duoc.cl" />
+        <span class="mensaje-error" id="error-login-email"></span>
+      </div>
+      <div class="grupo-campo">
+        <label for="login-password">Contraseña</label>
+        <input type="password" id="login-password" name="login-password" placeholder="Tu contraseña" />
+        <span class="mensaje-error" id="error-login-password"></span>
+      </div>
+      <button type="submit" class="boton">Ingresar</button>
+      <p id="mensaje-exito-login" class="mensaje-exito"></p>
+      <p class="texto-centrado">¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+    </form>
+  </section>
+
+  <footer class="pie-pagina">
+    <p>&copy; 2026 TiendaOnline - Proyecto Full-Stack II - Duoc UC</p>
+    <p><a href="nosotros.html">Sobre nosotros</a> | <a href="contacto.html">Contacto</a></p>
+  </footer>
+
+  <script src="js/validaciones.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto | TiendaOnline</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <header class="encabezado">
+    <nav class="barra-navegacion">
+      <a href="index.html" class="logo">🛒 TiendaOnline</a>
+      <ul class="menu-principal">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="blogs.html">Blog</a></li>
+          <li><a href="contacto.html" class="activo">Contacto</a></li>
+      </ul>
+      <div class="acciones-usuario">
+        <a href="carrito.html">🛍️ Carrito</a>
+        <a href="login.html">Ingresar</a>
+        <a href="registro.html" class="boton">Registrarse</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="seccion">
+    <h1 class="titulo-seccion">Contáctanos</h1>
+    <form id="formulario-contacto" class="formulario" novalidate>
+      <div class="grupo-campo">
+        <label for="contacto-nombre">Nombre</label>
+        <input type="text" id="contacto-nombre" name="contacto-nombre" placeholder="Tu nombre" />
+        <span class="mensaje-error" id="error-contacto-nombre"></span>
+      </div>
+      <div class="grupo-campo">
+        <label for="contacto-email">Correo electrónico</label>
+        <input type="email" id="contacto-email" name="contacto-email" placeholder="ejemplo@duoc.cl" />
+        <span class="mensaje-error" id="error-contacto-email"></span>
+      </div>
+      <div class="grupo-campo">
+        <label for="contacto-mensaje">Mensaje</label>
+        <textarea id="contacto-mensaje" name="contacto-mensaje" rows="5" placeholder="Escribe tu mensaje"></textarea>
+        <span class="mensaje-error" id="error-contacto-mensaje"></span>
+      </div>
+      <button type="submit" class="boton">Enviar mensaje</button>
+      <p id="mensaje-exito-contacto" class="mensaje-exito"></p>
+    </form>
+  </section>
+
+  <footer class="pie-pagina">
+    <p>&copy; 2026 TiendaOnline - Proyecto Full-Stack II - Duoc UC</p>
+    <p><a href="nosotros.html">Sobre nosotros</a> | <a href="contacto.html">Contacto</a></p>
+  </footer>
+
+  <script src="js/validaciones.js"></script>
+</body>
+</html>

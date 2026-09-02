@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agregar usuario | Admin TiendaOnline</title>
+  <link rel="stylesheet" href="../css/estilos.css" />
+</head>
+<body>
+  <header class="encabezado">
+    <nav class="barra-navegacion">
+      <a href="index.html" class="logo">🛠️ Panel Admin</a>
+      <div class="acciones-usuario">
+        <a href="../index.html">Ver tienda</a>
+        <a href="../login.html">Cerrar sesión</a>
+      </div>
+    </nav>
+  </header>
+  <div class="admin-cuerpo">
+    <aside class="admin-barra-lateral">
+      <ul>
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="productos.html">Productos</a></li>
+      <li><a href="usuarios.html" class="activo">Usuarios</a></li>
+      </ul>
+    </aside>
+    <main class="admin-contenido">
+      <h1>Agregar usuario</h1>
+      <form id="formulario-nuevo-usuario" class="formulario" novalidate>
+        <div class="grupo-campo">
+          <label for="usuario-nombre">Nombre completo</label>
+          <input type="text" id="usuario-nombre" name="usuario-nombre" placeholder="Nombre y apellido" />
+          <span class="mensaje-error" id="error-usuario-nombre"></span>
+        </div>
+        <div class="grupo-campo">
+          <label for="usuario-run">RUN</label>
+          <input type="text" id="usuario-run" name="usuario-run" placeholder="12345678-9" />
+          <span class="mensaje-error" id="error-usuario-run"></span>
+        </div>
+        <div class="grupo-campo">
+          <label for="usuario-email">Correo electrónico</label>
+          <input type="email" id="usuario-email" name="usuario-email" placeholder="ejemplo@duoc.cl" />
+          <span class="mensaje-error" id="error-usuario-email"></span>
+        </div>
+        <div class="grupo-campo">
+          <label for="usuario-rol">Rol</label>
+          <select id="usuario-rol" name="usuario-rol">
+            <option value="">Selecciona un rol</option>
+            <option value="administrador">Administrador</option>
+            <option value="vendedor">Vendedor</option>
+            <option value="cliente">Cliente</option>
+          </select>
+          <span class="mensaje-error" id="error-usuario-rol"></span>
+        </div>
+        <button type="submit" class="boton">Guardar usuario</button>
+        <p id="mensaje-exito-usuario" class="mensaje-exito"></p>
+      </form>
+
+    </main>
+  </div>
+  <footer class="pie-pagina">
+    <p>&copy; 2026 TiendaOnline - Panel de Administración</p>
+  </footer>
+  <script src="../js/validaciones.js"></script>
+</body>
+</html>

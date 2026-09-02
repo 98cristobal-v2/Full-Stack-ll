@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agregar producto | Admin TiendaOnline</title>
+  <link rel="stylesheet" href="../css/estilos.css" />
+</head>
+<body>
+  <header class="encabezado">
+    <nav class="barra-navegacion">
+      <a href="index.html" class="logo">🛠️ Panel Admin</a>
+      <div class="acciones-usuario">
+        <a href="../index.html">Ver tienda</a>
+        <a href="../login.html">Cerrar sesión</a>
+      </div>
+    </nav>
+  </header>
+  <div class="admin-cuerpo">
+    <aside class="admin-barra-lateral">
+      <ul>
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="productos.html" class="activo">Productos</a></li>
+      <li><a href="usuarios.html">Usuarios</a></li>
+      </ul>
+    </aside>
+    <main class="admin-contenido">
+      <h1>Agregar producto</h1>
+      <form id="formulario-nuevo-producto" class="formulario" novalidate>
+        <div class="grupo-campo">
+          <label for="producto-nombre">Nombre del producto</label>
+          <input type="text" id="producto-nombre" name="producto-nombre" placeholder="Ej: Audífonos inalámbricos" />
+          <span class="mensaje-error" id="error-producto-nombre"></span>
+        </div>
+        <div class="grupo-campo">
+          <label for="producto-precio">Precio</label>
+          <input type="number" id="producto-precio" name="producto-precio" placeholder="Ej: 19990" />
+          <span class="mensaje-error" id="error-producto-precio"></span>
+        </div>
+        <div class="grupo-campo">
+          <label for="producto-stock">Stock</label>
+          <input type="number" id="producto-stock" name="producto-stock" placeholder="Ej: 50" />
+          <span class="mensaje-error" id="error-producto-stock"></span>
+        </div>
+        <div class="grupo-campo">
+          <label for="producto-categoria">Categoría</label>
+          <select id="producto-categoria" name="producto-categoria">
+            <option value="">Selecciona una categoría</option>
+            <option value="tecnologia">Tecnología</option>
+            <option value="accesorios">Accesorios</option>
+            <option value="hogar">Hogar</option>
+          </select>
+          <span class="mensaje-error" id="error-producto-categoria"></span>
+        </div>
+        <button type="submit" class="boton">Guardar producto</button>
+        <p id="mensaje-exito-producto" class="mensaje-exito"></p>
+      </form>
+
+    </main>
+  </div>
+  <footer class="pie-pagina">
+    <p>&copy; 2026 TiendaOnline - Panel de Administración</p>
+  </footer>
+  <script src="../js/validaciones.js"></script>
+</body>
+</html>

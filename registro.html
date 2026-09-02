@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crear cuenta | TiendaOnline</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <header class="encabezado">
+    <nav class="barra-navegacion">
+      <a href="index.html" class="logo">🛒 TiendaOnline</a>
+      <ul class="menu-principal">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="blogs.html">Blog</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+      <div class="acciones-usuario">
+        <a href="carrito.html">🛍️ Carrito</a>
+        <a href="login.html">Ingresar</a>
+        <a href="registro.html" class="boton">Registrarse</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="seccion">
+    <h1 class="titulo-seccion">Crear cuenta</h1>
+    <form id="formulario-registro" class="formulario" novalidate>
+      <div class="grupo-campo">
+        <label for="registro-nombre">Nombre completo</label>
+        <input type="text" id="registro-nombre" name="registro-nombre" placeholder="Nombre y apellido" />
+        <span class="mensaje-error" id="error-registro-nombre"></span>
+      </div>
+      <div class="grupo-campo">
+        <label for="registro-run">RUN</label>
+        <input type="text" id="registro-run" name="registro-run" placeholder="12345678-9" />
+        <span class="mensaje-error" id="error-registro-run"></span>
+      </div>
+      <div class="grupo-campo">
+        <label for="registro-email">Correo electrónico</label>
+        <input type="email" id="registro-email" name="registro-email" placeholder="ejemplo@duoc.cl" />
+        <span class="mensaje-error" id="error-registro-email"></span>
+      </div>
+      <div class="grupo-campo">
+        <label for="registro-password">Contraseña</label>
+        <input type="password" id="registro-password" name="registro-password" placeholder="Mínimo 8 caracteres" />
+        <span class="mensaje-error" id="error-registro-password"></span>
+      </div>
+      <div class="grupo-campo">
+        <label for="registro-confirmar-password">Confirmar contraseña</label>
+        <input type="password" id="registro-confirmar-password" name="registro-confirmar-password" placeholder="Repite tu contraseña" />
+        <span class="mensaje-error" id="error-registro-confirmar-password"></span>
+      </div>
+      <button type="submit" class="boton">Registrarme</button>
+      <p id="mensaje-exito-registro" class="mensaje-exito"></p>
+      <p class="texto-centrado">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+    </form>
+  </section>
+
+  <footer class="pie-pagina">
+    <p>&copy; 2026 TiendaOnline - Proyecto Full-Stack II - Duoc UC</p>
+    <p><a href="nosotros.html">Sobre nosotros</a> | <a href="contacto.html">Contacto</a></p>
+  </footer>
+
+  <script src="js/validaciones.js"></script>
+</body>
+</html>

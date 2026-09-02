@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalle del producto | TiendaOnline</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <header class="encabezado">
+    <nav class="barra-navegacion">
+      <a href="index.html" class="logo">🛒 TiendaOnline</a>
+      <ul class="menu-principal">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="productos.html" class="activo">Productos</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="blogs.html">Blog</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+      <div class="acciones-usuario">
+        <a href="carrito.html">🛍️ Carrito</a>
+        <a href="login.html">Ingresar</a>
+        <a href="registro.html" class="boton">Registrarse</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="seccion contenedor">
+    <div class="grilla-2">
+      <img src="img/producto-1.jpg" alt="Audífonos inalámbricos" />
+      <div>
+        <h1>Audífonos inalámbricos</h1>
+        <p class="precio">$19.990</p>
+        <p>Audífonos inalámbricos con cancelación de ruido, hasta 20 horas de batería
+          y conexión Bluetooth 5.0. Ideales para el día a día y para hacer deporte.</p>
+        <label for="cantidad-producto">Cantidad</label>
+        <input type="number" id="cantidad-producto" name="cantidad-producto" value="1" min="1" />
+        <br /><br />
+        <button type="button" class="boton">Agregar al carrito</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pie-pagina">
+    <p>&copy; 2026 TiendaOnline - Proyecto Full-Stack II - Duoc UC</p>
+    <p><a href="nosotros.html">Sobre nosotros</a> | <a href="contacto.html">Contacto</a></p>
+  </footer>
+
+  <script src="js/validaciones.js"></script>
+</body>
+</html>

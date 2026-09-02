@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usuarios | Admin TiendaOnline</title>
+  <link rel="stylesheet" href="../css/estilos.css" />
+</head>
+<body>
+  <header class="encabezado">
+    <nav class="barra-navegacion">
+      <a href="index.html" class="logo">🛠️ Panel Admin</a>
+      <div class="acciones-usuario">
+        <a href="../index.html">Ver tienda</a>
+        <a href="../login.html">Cerrar sesión</a>
+      </div>
+    </nav>
+  </header>
+  <div class="admin-cuerpo">
+    <aside class="admin-barra-lateral">
+      <ul>
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="productos.html">Productos</a></li>
+      <li><a href="usuarios.html" class="activo">Usuarios</a></li>
+      </ul>
+    </aside>
+    <main class="admin-contenido">
+      <h1>Gestión de usuarios</h1>
+      <p><a href="nuevo-usuario.html" class="boton">+ Agregar usuario</a></p>
+      <table class="tabla-admin">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>RUN</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Cristóbal Oñate</td>
+            <td>12.345.678-9</td>
+            <td>cristobal@duoc.cl</td>
+            <td>Administrador</td>
+            <td><a href="nuevo-usuario.html">Editar</a> | <a href="#">Eliminar</a></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Ricardo</td>
+            <td>9.876.543-2</td>
+            <td>ricardo@profesor.duoc.cl</td>
+            <td>Vendedor</td>
+            <td><a href="nuevo-usuario.html">Editar</a> | <a href="#">Eliminar</a></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Ana Pérez</td>
+            <td>15.222.333-1</td>
+            <td>ana.perez@gmail.com</td>
+            <td>Cliente</td>
+            <td><a href="nuevo-usuario.html">Editar</a> | <a href="#">Eliminar</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </main>
+  </div>
+  <footer class="pie-pagina">
+    <p>&copy; 2026 TiendaOnline - Panel de Administración</p>
+  </footer>
+  <script src="../js/validaciones.js"></script>
+</body>
+</html>
